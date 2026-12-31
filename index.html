@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tv8bB4WqgoOUK25yIexpCGg1F8gPDR/9FgLzmJuN1NY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-peT+1qqHriFs26sOo/18JBtjE0o0AybuC3hThdpnY+s='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enxoval da casa nova</title>
@@ -40,12 +40,13 @@ input:not([type=checkbox],[type=color]),select{width:100%;min-height:46px;border
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-nav{position:fixed;inset:auto 0 0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;inset:auto 0 0;z-index:4;display:grid;grid-template-columns:repeat(6,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;padding:6px 2px;color:var(--soft)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current=page]{background:var(--sun);color:var(--ink)}
 body{padding-bottom:84px}.v{display:none}
-body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body[data-v=gastos] .gastos,body[data-v=comprar] .comprar{display:block}
+body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body[data-v=gastos] .gastos,body[data-v=comprar] .comprar,body[data-v=imovel] .imovel{display:block}
+@media(max-width:420px){nav{padding-inline:4px}nav button{font-size:13px;padding-inline:0}}
 @media(min-width:860px){nav{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:8px}nav button{display:flex;align-items:center;gap:8px;padding:6px 20px;font-size:16px}body{padding:0}}
 </style>
 <nav data-lock aria-label="Partes do app">
@@ -53,7 +54,8 @@ body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body
 <button data-v="comprar"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg>Comprar</button>
 <button data-v="cores"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v6h-8v3M10.500 16h3v5h-3z"/></svg>Cores</button>
 <button data-v="casa"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></svg>Casa</button>
-<button data-v="gastos"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l13-4v4M16 13.500h1"/></svg>Gastos</button></nav>
+<button data-v="gastos"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l13-4v4M16 13.500h1"/></svg>Gastos</button>
+<button data-v="imovel"><svg viewBox="0 0 24 24"><path d="M5 21V3h9v18M14 9h5v12M3 21h18M8.500 7h2M8.500 11h2M8.500 15h2"/></svg>Imóvel</button></nav>
 
 <style>
 #top{background:var(--sun);padding-block:clamp(20px,3vw,40px)}
@@ -80,7 +82,7 @@ dialog .combo button{border:1.5px solid var(--line)}.combo [aria-pressed=true]{o
 #alvo{display:grid;grid-template-columns:1fr 1fr}#alvo button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:6px 8px}#alvo i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0005}
 @media(min-width:860px){#top .in{grid-template-columns:1.1fr 1fr;align-items:center;gap:20px 48px}#house{grid-row:1;grid-column:1}#top .v,#top header{grid-column:2}[data-v=cores] #top header{display:none}}
 @media(max-width:859px){[data-v=cores] #top header{display:none}[data-v=cores] #house{max-width:330px}}
-[data-v=casa] #top,[data-v=comprar] #top,[data-v=gastos] #top{display:none}
+[data-v=casa] #top,[data-v=imovel] #top,[data-v=comprar] #top,[data-v=gastos] #top{display:none}
 </style>
 <section class="band" id="top"><div class="in">
 <header><h1>Enxoval da casa nova</h1><p id="resumo" aria-live="polite">Abrindo sua lista…</p><div class="prog"><i id="pg" style="width:0"></i></div><p id="sub"></p></header>
@@ -167,8 +169,8 @@ label{display:block;font-weight:600}label :is(input,select){margin-top:6px;font-
 <section class="band"><div class="in"><div class="campos"><label for="cama">Tamanho da cama de casal<select id="cama"><option value="casal">Casal (138 × 188 cm)</option><option value="queen">Queen (158 × 198 cm)</option><option value="king">King (193 × 203 cm)</option></select></label>
 <label for="data">Dia da mudança<input type="date" id="data"></label></div>
 <h3 style="margin-top:30px">Medidas da casa</h3><p class="small" style="margin:6px 0 4px">Em centímetros. Elas aparecem na aba Comprar, junto do item.</p><div id="med"></div>
-<button class="line" id="refaz" style="margin-top:22px">Responder às perguntas de novo</button><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="line" id="indica">Indicar o app no WhatsApp</button><button class="line" id="apaga" hidden>Apagar meus dados</button></div><div id="troca" hidden><h3 style="margin-top:30px">Usar em duas pessoas ou em outro aparelho</h3><p class="small" style="margin:6px 0 12px;max-width:65ch">Envie sua lista por um link. Quem abrir pode juntar com a dela, e vale a mudança mais recente de cada item. Não é automático: depois de mudar algo, envie de novo. Quem tiver o link vê tudo: preços, anotações, nomes de quem vai dar presentes, dia da mudança e medidas. Depois de enviado, não dá para cancelar o link.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="big" id="tz">Enviar minha lista</button><button class="line" id="tl">Copiar link</button><button class="line" id="tb">Baixar cópia</button><button class="line" id="ta">Abrir cópia</button></div><input type="file" id="tf" accept=".json,application/json" hidden aria-label="Arquivo da cópia"></div>
-<h3 style="margin-top:28px">Privacidade</h3><p class="small" id="modo" style="margin-top:6px;max-width:65ch"></p></div></section></div>
+<button class="line" id="refaz" style="margin-top:22px">Responder às perguntas de novo</button><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="line" id="indica">Indicar o app no WhatsApp</button><button class="line" id="apaga" hidden>Apagar meus dados</button></div><div id="conta" hidden><h3 style="margin-top:30px">Sua conta</h3><p class="small" id="cst" role="status" style="margin:6px 0 12px;max-width:65ch"></p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="big" id="cen">Entrar com Google</button><button class="line" id="csi" hidden>Sair</button><button class="line" id="cap" hidden>Apagar conta</button></div></div><div id="troca" hidden><h3 style="margin-top:30px">Usar em duas pessoas ou em outro aparelho</h3><p class="small" style="margin:6px 0 12px;max-width:65ch">Envie sua lista por um link. Quem abrir pode juntar com a dela, e vale a mudança mais recente de cada item. Não é automático: depois de mudar algo, envie de novo. Quem tiver o link vê tudo: preços, anotações, nomes de quem vai dar presentes, dia da mudança, medidas e imóveis. A renda e a entrada não vão no link, mas vão na cópia em arquivo: só envie o arquivo para quem pode ver isso. Depois de enviado, não dá para cancelar o link.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="big" id="tz">Enviar minha lista</button><button class="line" id="tl">Copiar link</button><button class="line" id="tb">Baixar cópia</button><button class="line" id="ta">Abrir cópia</button></div><input type="file" id="tf" accept=".json,application/json" hidden aria-label="Arquivo da cópia"></div>
+<h3 style="margin-top:28px">Privacidade</h3><p class="small" id="modo" style="margin-top:6px;max-width:65ch"></p><p id="pvl" hidden class="small" style="margin-top:8px"><a href="privacidade.html">Ver a página de privacidade</a></p></div></section></div>
 
 <style>
 #nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:18px}#nums strong{display:block;font:700 30px/1.1 Gabarito,sans-serif}
@@ -181,6 +183,27 @@ label{display:block;font-weight:600}label :is(input,select){margin-top:6px;font-
 <section class="band"><div class="in"><label for="orc">Quanto dá para gastar (R$)<input id="orc" inputmode="decimal" placeholder="Ex.: 3000"></label>
 <h3 style="margin-top:30px">Por cômodo</h3><p class="small" id="orct" style="margin:6px 0 4px"></p><div id="orcs"></div>
 <h3 style="margin-top:30px">Anote os preços</h3><p class="small" id="g4" style="margin:6px 0 8px"></p><div id="semp"></div></div></section></div>
+
+<style>
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 20px;align-items:end}
+#casas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:18px}
+.cs{background:var(--field);border:1.5px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;overflow-wrap:anywhere}
+.cs h4{font:700 16px/1.2 Gabarito,sans-serif;margin:0 0 4px}.cs .bloco{border-radius:12px;padding:12px 14px;background:var(--bg)}.cs .bom{background:var(--verde)}.cs .ruim{background:var(--pessego)}
+.cs dl{margin:6px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:15px}.cs dd{margin:0;font-weight:600;text-align:right}
+.cs .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.cs .acts>*{display:grid;place-items:center;min-height:44px;padding:6px 14px;border-radius:12px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}.cs .acts a{background:var(--sun)}
+textarea{width:100%;font:inherit;color:inherit;background:var(--field);border:1.5px solid #8f8a9c;border-radius:12px;padding:10px 12px;margin-top:6px;resize:vertical}
+</style>
+<div class="v imovel" data-lock><section class="band" style="background:var(--sun)"><div class="in"><h2>Casa ou apartamento</h2><p style="margin-top:6px;max-width:65ch">Compare imóveis: se cabe todo mundo, quanto fica a parcela e como fica perto de alugar.</p><button class="big" id="cnova" style="margin-top:16px">Adicionar imóvel</button></div></section>
+<section class="band"><div class="in"><div id="casas"></div>
+<h3 style="margin-top:34px">Seu financiamento</h3><p class="small" style="margin:6px 0 14px">Vale para todos os imóveis acima. A renda e a entrada ficam neste navegador. Elas não vão no link da sua lista, só na cópia em arquivo.</p>
+<div class="fgrid" id="fin"><label for="fi-renda">Renda da casa por mês (R$)<input id="fi-renda" inputmode="decimal" maxlength="14" placeholder="Ex.: 8000"></label>
+<label for="fi-entrada">Entrada, com FGTS (R$)<input id="fi-entrada" inputmode="decimal" maxlength="14" placeholder="Vazio: 20% do preço"></label>
+<label for="fi-taxa">Juros por ano (%)<input id="fi-taxa" inputmode="decimal" maxlength="6"></label>
+<label for="fi-anos">Prazo (anos)<input id="fi-anos" inputmode="numeric" maxlength="2"></label>
+<label for="fi-sis">Tipo de parcela<select id="fi-sis"><option value="sac">Começa maior e vai caindo (SAC)</option><option value="price">Sempre igual (Price)</option></select></label>
+<label for="fi-hor">Comparar com aluguel em<select id="fi-hor"><option value="5">5 anos</option><option value="10">10 anos</option><option value="20">20 anos</option><option value="30">30 anos</option></select></label></div>
+<details style="margin-top:12px"><summary>Ajustar as estimativas</summary><div class="fgrid" id="fin2"><label for="fi-val">Imóvel valoriza por ano (%)<input id="fi-val" inputmode="decimal" maxlength="6"></label><label for="fi-reaj">Aluguel sobe por ano (%)<input id="fi-reaj" inputmode="decimal" maxlength="6"></label><label for="fi-rend">Dinheiro guardado rende por ano (%)<input id="fi-rend" inputmode="decimal" maxlength="6"></label></div></details>
+<p class="small" style="margin-top:18px;max-width:70ch">São contas aproximadas para comparar, não uma proposta de banco nem uma recomendação. Os juros já preenchidos são só um ponto de partida (dezembro de 2026): troque pelos do seu banco. Seguros, tarifas e a correção pela TR não entram, então a parcela real fica maior. Antes de decidir, faça a simulação no banco.</p></div></section></div>
 
 <style>
 dialog{border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));max-height:90dvh;overflow:auto;background:var(--bg);color:var(--ink)}
@@ -202,10 +225,19 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}details>*+
 <div class="two"><label for="e-room">Cômodo<select id="e-room"></select></label><label for="e-pri">Quando comprar<select id="e-pri"><option value="1">Antes de mudar</option><option value="2">Primeiro mês</option><option value="3">Pode esperar</option></select></label></div>
 <label for="e-obs">Anotação<input id="e-obs" maxlength="160" placeholder="Loja, modelo, medida"></label></details>
 <div class="pe" style="margin:0"><button type="button" class="line" id="e-x">Cancelar</button><button class="big">Salvar</button></div><button type="button" id="e-del" style="color:var(--pop);font-weight:600">Tirar da lista</button></form></dialog>
-<dialog id="wz" aria-labelledby="wt"><p class="small" id="wp"></p><h2 id="wt" tabindex="-1" autofocus style="margin:4px 0 8px"></h2><div id="wb"></div><div class="pe"><button class="line" id="wv"></button><button class="big" id="wn"></button></div></dialog>
+<dialog id="wz" aria-labelledby="wt"><p class="small" id="wp"></p><h2 id="wt" tabindex="-1" autofocus style="margin:4px 0 8px"></h2><div id="wb"></div><button class="line" id="we" hidden style="margin-top:16px">Já tenho conta: entrar com Google</button><div class="pe"><button class="line" id="wv"></button><button class="big" id="wn"></button></div></dialog>
 <dialog id="pr" aria-labelledby="prt"><h2 id="prt" tabindex="-1" autofocus>Lista de presentes</h2><p style="margin-top:6px">Marque o que você quer ganhar. Só os marcados vão na mensagem, com quantidade, cor e anotação. Eles saem das compras.</p><p class="small" style="margin-top:6px">Quem recebe não vê o que os outros escolheram. Quando alguém confirmar, toque no item na lista e escreva o nome, para não ganhar repetido.</p><div id="prl"></div><div class="prb"><button class="big" id="zpp">Enviar pelo WhatsApp</button><button class="line" id="cpg">Copiar</button><button class="line" id="prx">Fechar</button></div></dialog>
 <dialog id="jt" aria-labelledby="jtt"><h2 id="jtt" tabindex="-1" autofocus>Chegou uma lista</h2><p id="jtx" style="margin-top:8px"></p><p id="jta" class="small" style="margin-top:8px"></p><div style="display:grid;gap:10px;margin-top:20px"><button class="big" id="jj">Juntar com a minha</button><button class="line" id="jr">Trocar pela que chegou</button><button class="line" id="jb">Baixar cópia da minha antes</button><button class="line" id="jn">Cancelar</button></div></dialog>
-<dialog id="ap" aria-labelledby="apt"><h2 id="apt" tabindex="-1" autofocus>Apagar tudo?</h2><p style="margin-top:8px">Sua lista, preços, presentes e cores somem deste navegador. Não dá para desfazer.</p><div class="pe"><button class="line" id="apn">Cancelar</button><button class="big" id="aps">Apagar tudo</button></div></dialog>
+<dialog id="im" aria-labelledby="imt"><form id="imf"><h2 id="imt" tabindex="-1" autofocus>Adicionar imóvel</h2>
+<label for="i-txt">Cole o link ou o texto do anúncio<textarea id="i-txt" rows="3" maxlength="8000"></textarea></label><p class="small" id="i-av" role="status">O app não consegue abrir o anúncio. Ele aproveita o que estiver no link; colando também o texto, preenche mais.</p>
+<label for="i-nome">Nome para reconhecer<input id="i-nome" maxlength="80" placeholder="Ex.: Apê do centro"></label>
+<div class="two"><label for="i-preco">Preço (R$)<input id="i-preco" inputmode="decimal" maxlength="14" required></label><label for="i-area">Área (m²)<input id="i-area" inputmode="decimal" maxlength="7"></label></div>
+<div class="two"><label for="i-quartos">Quartos<input id="i-quartos" type="number" min="0" max="20" inputmode="numeric"></label><label for="i-banh">Banheiros<input id="i-banh" type="number" min="0" max="20" inputmode="numeric"></label></div>
+<div class="two"><label for="i-cond">Condomínio por mês (R$)<input id="i-cond" inputmode="decimal" maxlength="10"></label><label for="i-iptu">IPTU por ano (R$)<input id="i-iptu" inputmode="decimal" maxlength="10"></label></div>
+<label for="i-alug">Aluguel de um parecido, por mês (R$)<input id="i-alug" inputmode="decimal" maxlength="10" placeholder="Para comparar comprar e alugar"></label>
+<div class="pe" style="margin:0"><button type="button" class="line" id="i-x">Cancelar</button><button class="big">Salvar</button></div><button type="button" id="i-del" style="color:var(--pop);font-weight:600">Tirar este imóvel</button></form></dialog>
+<dialog id="ac" aria-labelledby="act"><h2 id="act" tabindex="-1" autofocus>Apagar a conta?</h2><p style="margin-top:8px">A conta e a lista guardada na internet são apagadas de vez. A lista deste aparelho continua aqui.</p><div class="pe"><button class="line" id="acn">Cancelar</button><button class="big" id="acs">Apagar conta</button></div></dialog>
+<dialog id="ap" aria-labelledby="apt"><h2 id="apt" tabindex="-1" autofocus>Apagar tudo?</h2><p style="margin-top:8px">Sua lista, preços, presentes, cores, imóveis e renda somem deste navegador. Não dá para desfazer.</p><p id="apc" hidden style="margin-top:8px">A lista guardada na sua conta continua lá e volta quando você entrar. Para apagar também, use Apagar conta.</p><div class="pe"><button class="line" id="apn">Cancelar</button><button class="big" id="aps">Apagar tudo</button></div></dialog>
 <dialog id="cp" aria-labelledby="ct"><h2 id="ct">Copie o texto</h2><textarea id="ctx" readonly rows="12" style="width:100%;font:inherit;margin:12px 0;background:var(--field);color:inherit"></textarea><button class="big" id="cx">Fechar</button></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -366,7 +398,8 @@ rodo:'O mop com balde que torce poupa esforço.',varal:'Meça o espaço. O de ch
 // nome melhor para a busca da loja, quando o da lista não ajuda
 const Q={botijao:'kit regulador de gás com mangueira',roteador:'roteador wi-fi','box-b':'cortina para box de banheiro',varao:'varão de cortina',fogao:'fogão',cafeteira:'cafeteira',depurador:'depurador de ar cozinha',filtro:'purificador de água',rack:'rack para tv','mesa-c':'mesa de centro',estante:'estante',escrivaninha:'escrivaninha',gabinete:'gabinete de banheiro',deterg:'kit detergente e esponja','sabao-mao':'kit sabonete e shampoo',limpeza:'kit produtos de limpeza','sabao-r':'sabão líquido para roupa','papel-hig':'papel higiênico','saco-lixo':'saco de lixo',maquina:'máquina de lavar',escada:'escada doméstica',coberta:'manta cobertor',cabide:'kit cabide','t-lavabo':'toalha de lavabo',sabonet:'kit porta sabonete e porta escova','cesto-b':'cesto organizador banheiro',tomada:'filtro de linha',lumin:'luminária de sala',vaso:'vaso decorativo',quadro:'quadro decorativo sala',tigela:'bowl',xicara:'caneca',utens:'kit utensílios de cozinha',abridor:'kit abridor de lata e saca rolhas',ralador:'kit ralador peneira escorredor',potes:'kit potes com tampa',mantim:'jogo porta mantimentos',luva:'luva térmica de cozinha',airf:'fritadeira sem óleo air fryer',vassoura:'kit vassoura e pá',rodo:'mop com balde',microf:'kit pano de microfibra',ferro:'ferro de passar a vapor',ferram:'kit ferramentas casa',lampada:'lâmpada led',socorro:'kit primeiros socorros'};
 const LO=[['Mercado Livre',q=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(nz(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))],['Amazon',q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q)],['Magalu',q=>'https://www.magazineluiza.com.br/busca/'+encodeURIComponent(q)+'/']];
-const DEF={p:2,v:2,c:1,s:0,b:1,cama:'casal',data:'',orc:'',cores:{quarto:['#b7d3e6','#f3ead9'],banheiro:['#bfd8bd','#f3ead9'],sala:['#f6c9ae','#f3ead9'],cozinha:['#f7e3a1','#bfd8bd'],lavanderia:['#d3c5e5','#b7d3e6']}};
+const FIN={renda:'',entrada:'',taxa:'11,5',anos:'30',sis:'sac',hor:'10',val:'5',reaj:'5',rend:'9'};
+const DEF={fin:FIN,casas:{},p:2,v:2,c:1,s:0,b:1,cama:'casal',data:'',orc:'',cores:{quarto:['#b7d3e6','#f3ead9'],banheiro:['#bfd8bd','#f3ead9'],sala:['#f6c9ae','#f3ead9'],cozinha:['#f7e3a1','#bfd8bd'],lavanderia:['#d3c5e5','#b7d3e6']}};
 // cores padrão da primeira versão: quem nunca mudou passa para as novas
 const VELHAS='{"quarto":["#9caf88","#f3ead9"],"banheiro":["#9cc7dd","#ffffff"],"sala":["#c65b3c","#d9bf9c"],"cozinha":["#f2b830","#c65b3c"],"lavanderia":["#22395e","#9cc7dd"]}';
 const G=[['p','Moradores',1,10],['v','Visitas no mesmo dia',0,10,'Quem vem dormir ou comer na sua casa. Aumenta travesseiros, cobertores, toalhas, pratos, copos e talheres.'],['c','Camas de casal',0,5],['s','Camas de solteiro',0,8],['b','Banheiros',1,5]];
@@ -391,6 +424,57 @@ function all(){
 const corOf=i=>i.cor==='a'?pal(i.room)[0]:i.cor==='b'?pal(i.room)[1]:i.cor?hex(i.cor):'';
 const medida=id=>{const m=MD.find(m=>m[3].includes(id)),v=m&&cfg.med?.[m[0]];return v?LAF.map((n,k)=>num(v[k])?`${n.toLowerCase()} ${num(v[k]).toLocaleString('pt-BR')} cm`:'').filter(Boolean).join(', '):''};
 const termo=i=>{const l=L.find(l=>l[0]===i.id),c=corOf(i),n=cn(c);let t=String(its[i.id]?.nome||Q[i.id]||i.nome);t=t.toWellFormed?.()??t;if(l?.[7]&&cfg.cama!=='casal')t=t.replace(/(de )?casal/i,cfg.cama);return(t+(c&&n!=='Cor personalizada'?' '+n.toLowerCase():'')).replace(/[-/]/g,' ')};
+// ---- imóvel
+// só https, sem usuário na frente do endereço; link comprido perde o que vem depois do ?
+const url=s=>{try{const u=new URL(s);if(!/^https?:$/.test(u.protocol)||u.username||u.password)return'';u.protocol='https:';if(u.href.length>600)u.search=u.hash='';return u.href.length>600?'':u.href}catch{return''}};
+const din=s=>num(s)*(/\d\s*(k|mil)\b/i.test(s)?1e3:/\d\s*(mi|milh[õo]es|milh[ãa]o)\b/i.test(s)?1e6:1);
+// tira do link ou do texto do anúncio o que der para reconhecer; na dúvida, deixa vazio
+function anuncio(txt){
+  const link=url((txt.match(/https?:\/\/[^\s<>"']+/i)||[''])[0]),dec=s=>{try{return decodeURIComponent(s)}catch{return s}},lk=link?dec(link.split(/[?#]/)[0]).replace(/[-_/]+/g,' '):'';
+  const t=(txt.replace(/https?:\/\/\S+/gi,' ')+'\n\n'+lk).replace(/\u00a0/g,' ').replace(/m2\b/gi,'m²').replace(/metros? quadrados?/gi,'m²'),o={link,faixa:false};
+  const N='(?<![\\d.,])(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)',um=(...l)=>{for(const e of l){const m=t.match(new RegExp(e,'i'));if(m)return m[1]}return''};
+  const conta=(p)=>{if(new RegExp('\\d[ \\t]*(?:a|até|ou|-)[ \\t]*\\d{1,2}[ \\t]*'+p,'i').test(t)){o.faixa=true;return''}return um(p+'[ \\t]*:\\s*(\\d{1,2})(?!\\d)','(?<![\\d.,])(\\d{1,2})[ \\t]*'+p,p+'[ \\t]*\\n?[ \\t]*(\\d{1,2})(?![\\d.,])')};
+  o.quartos=conta('(?:quartos?|dormit[óo]rios?|dorms?)(?![a-zà-ú])');if(!o.quartos&&!o.faixa)o.quartos=conta('su[ií]tes?(?![a-zà-ú])');o.banh=conta('(?:banheiros?|wc)(?![a-zà-ú])');
+  if(/\d[ \t]*(?:m²)?[ \t]*(?:a|até|-)[ \t]*\d+(?:[.,]\d+)?[ \t]*m²/i.test(t))o.faixa=true;
+  else o.area=um('[áa]rea (?:[úu]til|privativa|constru[íi]da)[^\\d\\n]{0,12}\\n?[^\\d\\n]{0,4}'+N,N+'[ \\t]*m²[ \\t]*(?:[úu]te|privativ|de [áa]rea [úu]til)','[áa]rea[ \\t]*(?:\\(m²\\))?[ \\t]*:\\s*'+N,N+'[ \\t]*m²').replace(/^(\d+)\.(\d{1,2})$/,'$1,$2');
+  let fim=0,preco=0;const br=n=>Math.round(n).toLocaleString('pt-BR');
+  for(const m of t.matchAll(new RegExp('(?:R\\$|\\bRS(?=\\d))\\s*'+N.replace('(?<![\\d.,])','')+'(?:\\s*(milh[õo]es|milh[ãa]o|mil|mi|k)(?![a-zà-ú]))?','gi'))){
+    const v=num(m[1])*(!m[2]?1:/^(mil|k)$/i.test(m[2])?1e3:1e6),an=t.slice(Math.max(fim,m.index-60),m.index),de=t.slice(m.index+m[0].length,m.index+m[0].length+14),mes=/^\s*(?:\/|por|ao)?\s*m[êe]s|^\s*mensa/i.test(de);
+    let q='',x=-1;for(const[k,e]of[['cond',/condom[íi]nio|cond\./gi],['iptu',/iptu/gi],['alug',/alug|loca[çc][ãa]o/gi],['preco',/venda|pre[çc]o|valor(?! do| de)/gi],['fora',/entrada|sinal|parcela|desconto|economi[zs]|renda|fgts/gi]])for(const z of an.matchAll(e))if(z.index>x){x=z.index;q=k}
+    if(/condom[íi]nio\s*(?:\+|e|\/)\s*iptu\D*$/i.test(an))q='cond';
+    if((q==='cond'||q==='iptu')&&v>=6e4)q='preco';if(!q)q=mes?'alug':'preco';if(q==='preco'&&mes)q='alug';
+    if(q==='preco'){if(v>=2e4&&(!preco||/^\s*(?:e\s+)?por\s*(?:apenas|s[óo])?\s*$/i.test(an)))preco=v}
+    else if(q==='iptu'){const p=an.match(/(\d{1,2})\s*x\s*(?:de)?\s*$/i);o.iptu||=br(v*(p?+p[1]:mes?12:1))}
+    else if(q!=='fora')o[q]||=br(v);
+    fim=m.index+m[0].length}
+  if(preco)o.preco=br(preco);return o;
+}
+// taxa em %: vazio ou texto volta ao padrão, e fica dentro do limite
+const LIM={taxa:[0,40],val:[-20,30],reaj:[-20,30],rend:[0,40],anos:[1,35]};
+const tax=(f,k)=>{const s=String(f[k]??'').trim(),v=/\d/.test(s)?num(s)*(/^-/.test(s)?-1:1):num(FIN[k]);return Math.min(LIM[k][1],Math.max(LIM[k][0],v))};
+// parcelas, aluguel e quartos. Taxas em % ao ano
+function contas(c,f,cs){
+  const pr=din(c.preco),en=Math.min(pr,/\d/.test(f.entrada)?din(f.entrada):pr*.2),P=pr-en,mes=a=>Math.pow(1+a/100,1/12)-1,i=mes(tax(f,'taxa')),n=Math.round(tax(f,'anos'))*12;
+  const fixa=i?P*i/(1-Math.pow(1+i,-n)):P/n,parc=(k,s)=>k>n?0:f.sis==='price'?fixa:P/n+s*i;
+  let s=P,tot=0,ult=0;const H=Math.min(30,Math.max(1,+f.hor||10))*12,pri=parc(1,P),custo=pr*.05,al=din(c.alug),y=mes(tax(f,'rend'));
+  let pc=0,pa=en+custo,a=al,sh=0;
+  for(let k=1;k<=Math.max(n,H);k++){const p=parc(k,s);s=k>=n?0:s-(p-s*i);tot+=p;if(k===n)ult=p;
+    if(k<=H){if(k>1&&k%12===1)a*=1+tax(f,'reaj')/100;const d=p-a;pa=pa*(1+y)+Math.max(0,d);pc=pc*(1+y)+Math.max(0,-d);if(k===H)sh=s}}
+  const fut=pr*Math.pow(1+tax(f,'val')/100,H/12)-sh+pc,re=din(f.renda),q=+c.quartos||0,vz=String(c.quartos??'').trim()==='',pre=Math.max(Math.ceil(cs.p/2),cs.c+Math.ceil(cs.s/2)),ar=num(c.area);
+  return{pr,en,P,n,pri,ult,juros:Math.max(0,tot-P),custo,mensal:pri+din(c.cond)+din(c.iptu)/12,pct:re?pri/re*100:0,rendaMin:pri/.3,al,H,compra:fut,aluga:pa,q,pre,ar,porP:ar/cs.p,m2:ar?pr/ar:0,cabe:vz?-1:!q?cs.p<2?2:cs.p<3?1:0:q>=pre?2:q===pre-1?1:0};
+}
+function cartao(id,c){
+  const f={...FIN,...cfg.fin},np=+cfg.p||1,k=contas(c,f,{p:np,c:+cfg.c||0,s:+cfg.s||0}),lk=url(c.link),e=esc(id),br=n=>rs(Math.round(n)),pes=np===1?'1 morador':np+' moradores',dl=l=>'<dl>'+l.filter(Boolean).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>',qt=n=>!n?'estúdio':n===1?'1 quarto':n+' quartos';
+  const esp=k.cabe<0?['','Diga quantos quartos tem']:k.cabe===2?['bom',`Cabe: ${pes}, ${qt(k.q)}`]:k.cabe?['ruim',`Apertado: ${pes}, ${qt(k.q)}`]:['ruim',`Pequeno: ${pes}, ${qt(k.q)}`];
+  const ren=!k.P?['bom','Sem financiamento: a entrada cobre o preço']:!k.pct?['','Ponha a renda para ver se cabe']:Math.round(k.pct)<=30?['bom',`A parcela usa ${Math.round(k.pct)}% da renda`]:['ruim',`A parcela usa ${Math.round(k.pct)}% da renda`];
+  const df=k.compra-k.aluga,anos=k.H/12,emp=Math.abs(df)<k.pr*.03;
+  return`<article class="cs"><div><h3>${esc(c.nome||'Imóvel')}</h3><p style="font-weight:600;margin-top:4px">${br(k.pr)}${k.m2?` <span class="small">· ${br(k.m2)} por m²</span>`:''}</p></div>
+<div class="bloco ${esp[0]}"><h4>${esp[1]}</h4><p class="small">${k.cabe>=0&&k.cabe<2?`Para a sua casa, o ideal seria ${qt(k.pre)}, contando 2 pessoas por quarto e as camas da lista.`:k.cabe<0?'Toque em Editar.':'Contando até 2 pessoas por quarto e as camas da lista.'}${k.ar?` São ${Math.round(k.porP)} m² por pessoa.`:''}${+c.banheiros&&np/c.banheiros>4?' Só um banheiro para cada '+Math.ceil(np/c.banheiros)+' pessoas.':''}</p></div>
+<div class="bloco ${ren[0]}"><h4>${ren[1]}</h4>${Math.round(k.pct)>30?`<p class="small">Os bancos costumam aceitar até perto de 30%. Para esta parcela, a renda seria de uns ${br(k.rendaMin)}.</p>`:''}${dl([k.P&&['Primeira parcela',br(k.pri)],k.P&&['Última parcela',br(k.ult)],['Por mês, com condomínio e IPTU',br(k.mensal)],['Entrada',br(k.en)],['Escritura e impostos (uns 5%)',br(k.custo)],k.P&&['Total de juros em '+k.n/12+' anos',br(k.juros)]])}${k.P&&k.en<k.pr*.2-1?'<p class="small" style="margin-top:6px">Entrada abaixo de 20%: muitos bancos não aceitam.</p>':''}</div>
+<div class="bloco"><h4>${!k.al?'Comprar ou alugar?':emp?`Quase empate em ${anos} anos`:df>0?`Em ${anos} anos, a conta favorece comprar`:`Em ${anos} anos, a conta favorece alugar`}</h4>${k.al?dl([['Comprando, você teria',br(k.compra)],['Alugando e guardando a diferença',br(k.aluga)]])+`<p class="small" style="margin-top:6px">Comprando: o valor do imóvel menos a dívida que falta. Alugando: a entrada e a escritura ficam guardadas rendendo, mais a diferença entre parcela e aluguel. Conta com imóvel subindo ${tax(f,'val').toLocaleString('pt-BR')}%, aluguel ${tax(f,'reaj').toLocaleString('pt-BR')}% e dinheiro rendendo ${tax(f,'rend').toLocaleString('pt-BR')}% ao ano. Manutenção e custo de vender ficam de fora, o que ajuda o lado de comprar.</p>`:'<p class="small">Toque em Editar e ponha o aluguel de um imóvel parecido.</p>'}</div>
+<div class="acts">${lk?`<a href="${esc(lk)}" target="_blank" rel="noopener noreferrer">Ver em ${esc(new URL(lk).hostname.replace(/^www\./,''))}</a>`:''}<button class="line" id="ce-${e}" data-id="${e}">Editar</button></div></article>`;
+}
+const vivas=c=>Object.entries(c.casas||{}).filter(e=>!e[1].del);
 const duo=(a,b)=>`<span class="duo"><i style="background:${a}"></i><i style="background:${b}"></i></span>`;
 const set=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el._h=h;el.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
 const steps=(ks,o,x)=>G.filter(g=>ks.includes(g[0])).map(g=>`<div class="st"><b>${g[1]}${g[4]?`<small>${g[4]}</small>`:''}</b><div><button id="${x}m-${g[0]}" data-k="${g[0]}" data-n="-1" aria-label="Diminuir: ${g[1]}">−</button><output>${+o[g[0]]||0}</output><button id="${x}n-${g[0]}" data-k="${g[0]}" data-n="1" aria-label="Aumentar: ${g[1]}">+</button></div></div>`).join('');
@@ -416,6 +500,8 @@ function render(){
   $('g1').textContent=rs(g1);$('g2').textContent=rs(g2);$('g3l').textContent=o&&g1+g2>o?'Passou do limite em':'Sobra';$('g3').textContent=o?rs(Math.abs(o-g1-g2)):'–';
   const T=Math.max(o,g1+g2)||1;$('bar').children[0].style.width=g1/T*100+'%';$('bar').children[1].style.width=g2/T*100+'%';
   for(const e of $('med').querySelectorAll('input'))if(document.activeElement!==e)e.value=cfg.med?.[e.dataset.m]?.[e.dataset.i]||'';
+  for(const k in FIN){const e=$('fi-'+k);if(document.activeElement!==e)e.value=cfg.fin?.[k]??FIN[k]}
+  set($('casas'),vivas(cfg).map(e=>cartao(...e)).join('')||'<p>Nenhum imóvel ainda. Toque em Adicionar imóvel e cole o link ou o texto do anúncio.</p>');
   let so=0;for(const r in R){const v=buy.filter(i=>i.room===r),j=v.reduce((t,i)=>t+num(i.preco)*i.tem,0),f=v.reduce((t,i)=>t+num(i.preco)*(i.q-i.tem),0),l=num(cfg.orcs?.[r]),e=$('o-'+r),w=e.closest('.oc');so+=l;if(document.activeElement!==e)e.value=cfg.orcs?.[r]||'';w.classList.toggle('pass',!!l&&j+f>l);w.querySelector('small').textContent=`Gastou ${rs(j)}, falta ${rs(f)}.`+(l?j+f>l?` Passa ${rs(j+f-l)} do limite.`:` Sobra ${rs(l-j-f)}.`:'');w.querySelector('.bb').hidden=!l;w.querySelector('i').style.width=l?Math.min(100,(j+f)/l*100)+'%':0}
   $('orct').textContent=!so?'Se quiser, ponha um limite para cada cômodo.':o?so>o?`Os cômodos somam ${rs(so)}, mais que o total de ${rs(o)}.`:`Você já dividiu ${rs(so)} de ${rs(o)}.`:`Os cômodos somam ${rs(so)}.`;
   $('g4').textContent=sem.length?`${sem.length} itens sem preço. O total só conta os que têm.`:'Todos os itens têm preço.';
@@ -437,7 +523,7 @@ function render(){
 // salvar
 const busy={},next={};
 function put(path,val,undo){
-  if(mode==='local'){try{localStorage.setItem('enxoval',JSON.stringify({cfg,its}))}catch{toast('Não consegui salvar neste navegador. Baixe uma cópia na aba Casa.')}return}
+  if(mode==='local'){if(trocou())return location.reload();try{localStorage.setItem('enxoval',JSON.stringify({cfg,its}))}catch{toast('Não consegui salvar neste navegador. Baixe uma cópia na aba Casa.')}agenda();return}
   next[path]=[val,undo];if(busy[path])return;busy[path]=1;
   (async()=>{while(next[path]){const[v,u]=next[path];delete next[path];try{await db.doc(path).set(v)}catch(e){if(!next[path]){u?.();render();toast('Não consegui salvar. Confira a internet e tente de novo.')}}}busy[path]=0})();
 }
@@ -463,6 +549,19 @@ $('todos').onclick=()=>{const old=cfg.cores;sc({cores:casaToda(pal(cr))});toast(
 $('pastel').onclick=()=>{const old=cfg.cores;sc({cores:structuredClone(DEF.cores)});toast('Casa em tons pastel.',['Desfazer',()=>sc({cores:old})])};
 const primeiro=()=>{fil=all().some(i=>cmp(i)&&PN.has(i.id))?'um':'falta';if(fil==='um')ab=Object.keys(R);$('busca').value=''};
 $('primv').onclick=()=>{primeiro();render();$('f-um').focus()};
+// imóvel
+let ci=null,clk='',auto={};const IF=['nome','preco','area','quartos','cond','iptu','alug'];
+function abreCasa(id){ci=id;auto={};const c=cfg.casas?.[id]||{};clk=c.link||'';for(const k of IF)$('i-'+k).value=c[k]||'';$('i-banh').value=c.banheiros||'';$('i-txt').value=clk;$('imt').textContent=id?'Editar imóvel':'Adicionar imóvel';$('i-del').hidden=!id;$('i-av').textContent='O app não consegue abrir o anúncio. Ele aproveita o que estiver no link; colando também o texto, preenche mais.';$('im').showModal()}
+$('cnova').onclick=()=>vivas(cfg).length>=20?toast('Dá para comparar até 20 imóveis.'):abreCasa(null);
+$('casas').onclick=e=>{const b=e.target.closest('button');if(b)abreCasa(b.dataset.id)};
+$('i-txt').oninput=()=>{const o=anuncio($('i-txt').value),n=[];clk=o.link||($('i-txt').value.trim()?clk:'');for(const k in auto)if($('i-'+k).value===auto[k])$('i-'+k).value='';auto={};for(const[k,t]of[['preco','preço'],['area','área'],['quartos','quartos'],['banh','banheiros'],['cond','condomínio'],['iptu','IPTU'],['alug','aluguel']])if(o[k]){const e=$('i-'+k);e.value=auto[k]=e.maxLength>0?o[k].slice(0,e.maxLength):o[k];n.push(t)}
+  $('i-av').textContent=n.length?`Preenchi: ${n.join(', ')}. Confira os valores${o.iptu?', principalmente se o IPTU é por ano ou por mês':''}.${o.faixa?' O anúncio traz mais de um tamanho: preencha o que você quer comparar.':''}`:o.link?'O link foi guardado, mas não traz os dados. Copie o texto do anúncio e cole aqui também, ou preencha abaixo.':'Não reconheci os dados. Preencha abaixo.'};
+$('i-x').onclick=()=>$('im').close();
+$('imf').onsubmit=e=>{e.preventDefault();if(din($('i-preco').value)<1e3){$('i-preco').focus();return toast('Ponha o preço do imóvel.')}
+  const c={t:Date.now(),link:clk,banheiros:$('i-banh').value};for(const k of IF)c[k]=$('i-'+k).value.trim();if(!c.nome)c.nome='Imóvel '+(vivas(cfg).length+(ci?0:1));
+  const id=ci||'c'+Date.now().toString(36);$('im').close();sc({casas:{...cfg.casas,[id]:c}});toast('Imóvel salvo.')};
+$('i-del').onclick=()=>{const id=ci,o=cfg.casas[id];$('im').close();sc({casas:{...cfg.casas,[id]:{del:true,t:Date.now()}}});$('cnova').focus();toast('Imóvel tirado.',['Desfazer',()=>sc({casas:{...cfg.casas,[id]:{...o,t:Date.now()}}})])};
+for(const k in FIN)$('fi-'+k).onchange=e=>{let v=e.target.value.trim();if(LIM[k]){const n=tax({[k]:v},k),c=(k==='anos'?Math.round(n):n).toLocaleString('pt-BR');if(!/\d/.test(v)||Math.abs(num(v)-Math.abs(n))>.001||k==='anos'){if(c!==v)toast(`Usei ${c}${k==='anos'?' anos':'%'}: o campo aceita de ${LIM[k][0]} a ${LIM[k][1]}.`);v=c}}sc({fin:{...FIN,...cfg.fin,[k]:v}});e.target.value=v};
 // comprar
 $('csala').onclick=e=>{const b=e.target.closest('button');if(b){cr=b.dataset.r;tudo=false;render()}};
 $('vermais').onclick=()=>{tudo=true;render();$('cartoes').children[9]?.querySelector('a').focus()};
@@ -478,7 +577,7 @@ $('lista').onchange=e=>{const id=e.target.dataset.id;if(id)marca(id,e.target.che
 $('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{id,m,r}=b.dataset;if(id)abre(id);else if(m)marca(m,all().find(i=>i.id===m).tem+1);else if(r){ab=ab.includes(r)?ab.filter(x=>x!==r):[...ab,r];render()}};
 // perguntas iniciais
 const W=[['Quem vai morar?',()=>steps(['p','v'],wz.d,'w')],['Como é a casa?',()=>steps(['c','s','b'],wz.d,'w')],['O que você já tem?',()=>{const x={...cfg,...wz.d};return'<p class="small">Toque no que já tem. Se vai começar do zero, é só continuar.</p>'+Object.keys(R).map(r=>{const v=L.filter(l=>l[1]===r&&M.has(l[0])&&l[4](x)>0&&!its[l[0]]?.del);return v.length?`<h3 style="font-size:17px;margin:14px 0 8px">${R[r]}</h3><div class="chips">`+v.map(l=>`<button id="wt-${l[0]}" data-tem="${l[0]}" aria-pressed="${wz.tem.includes(l[0])}">${esc(its[l[0]]?.nome||l[2])}</button>`).join('')+'</div>':''}).join('')}],['De que cores você gosta?',()=>`<div class="combo"><button id="wc-x" data-i="-1" aria-pressed="${wz.k===-1}">${duo('#b7d3e6','#f6c9ae')}Variadas</button>`+K.map((k,i)=>`<button id="wc-${i}" data-i="${i}" aria-pressed="${wz.k===i}">${duo(k[1],k[2])}${k[0]}</button>`).join('')+'</div>'],['Quando é a mudança?',()=>`<label for="w-data">Dia da mudança<input type="date" id="w-data" value="${esc(wz.d.data)}"></label><p class="small" style="margin-top:10px">Se ainda não sabe, deixe vazio. Dá para mudar tudo depois.</p>`]];
-function wr(){$('wp').textContent=`Pergunta ${wz.n+1} de ${W.length}`;$('wt').textContent=W[wz.n][0];set($('wb'),W[wz.n][1]());$('wv').textContent=wz.n?'Voltar':'Pular';$('wn').textContent=wz.n<W.length-1?'Continuar':'Ver minha lista'}
+function wr(){$('wp').textContent=`Pergunta ${wz.n+1} de ${W.length}`;$('wt').textContent=W[wz.n][0];set($('wb'),W[wz.n][1]());$('wv').textContent=wz.n?'Voltar':'Pular';$('we').hidden=!comConta()||!!wz.n||!!ses();$('wn').textContent=wz.n<W.length-1?'Continuar':'Ver minha lista'}
 function wopen(o){wz=o||{n:0,toque:[],tem:[...M].filter(id=>its[id]?.ok||all().some(i=>i.id===id&&i.ok)),k:JSON.stringify(cfg.cores)===JSON.stringify(DEF.cores)?-1:null,d:{p:cfg.p,v:cfg.v,c:cfg.c,s:cfg.s,b:cfg.b,data:cfg.data}};wz.tem??=[];wz.toque??=[];wr();if(!$('wz').open)$('wz').showModal()}
 $('wb').onclick=e=>{const p=passo(e,wz.d),b=e.target.closest('[data-i]'),t=e.target.closest('[data-tem]')?.dataset.tem;if(t){wz.tem=wz.tem.includes(t)?wz.tem.filter(x=>x!==t):[...wz.tem,t];wz.toque.push(t);wr()}if(p)Object.assign(wz.d,p);if(b)wz.k=+b.dataset.i;if(p||b)wr()};
 $('wb').oninput=e=>{if(e.target.id==='w-data')wz.d.data=e.target.value};
@@ -486,7 +585,7 @@ $('wv').onclick=()=>{if(wz.n){wz.n--;wr()}else{$('wz').close();novo=false;put('e
 $('wn').onclick=()=>{if(wz.n<W.length-1){wz.n++;wr();$('wt').focus();return}const k=wz.k;$('wz').close();sc({...wz.d,...(k==null?{}:{cores:k<0?structuredClone(DEF.cores):casaToda(K[k].slice(1))})});for(const i of all())if(wz.toque.includes(i.id)&&i.ok!==wz.tem.includes(i.id))si(i.id,{ok:!i.ok||undefined,tem:undefined});primeiro();vai('lista')};
 $('indica').onclick=()=>zap('Achei este app para montar o enxoval da casa nova. Ele calcula as quantidades para você: https://jlsanches-dev.github.io/enxoval-casa-nova/');
 $('apaga').onclick=()=>$('ap').showModal();$('apn').onclick=()=>$('ap').close();
-$('aps').onclick=()=>{try{localStorage.removeItem('enxoval');location.reload()}catch{toast('Não consegui apagar. Limpe os dados do site no navegador.')}};
+$('aps').onclick=()=>{try{localStorage.removeItem('enxoval');for(const k of['enxoval-conta','enxoval-dono','enxoval-base'])localStorage.removeItem(k);location.reload()}catch{toast('Não consegui apagar. Limpe os dados do site no navegador.')}};
 addEventListener('storage',e=>{if(mode==='local'&&(e.key==='enxoval'||e.key===null)&&e.newValue===null)location.reload()});
 $('med').innerHTML=MD.map(m=>`<fieldset><legend>${m[1]}</legend><div>${LAF.slice(0,m[2]).map((n,i)=>`<label for="m-${m[0]}-${i}">${n}<input id="m-${m[0]}-${i}" data-m="${m[0]}" data-i="${i}" inputmode="decimal" maxlength="6"></label>`).join('')}</div></fieldset>`).join('');
 $('med').onchange=e=>{const{m,i}=e.target.dataset,v=[...(cfg.med?.[m]||['','',''])];v[i]=e.target.value.trim();sc({med:{...cfg.med,[m]:v}})};
@@ -535,7 +634,8 @@ function limpa(s){
   for(const g of G)if(Number.isInteger(k[g[0]]))c[g[0]]=Math.min(g[3],Math.max(g[2],k[g[0]]));
   if(['casal','queen','king'].includes(k.cama))c.cama=k.cama;
   if(typeof k.data==='string'&&/^\d{4}-\d\d-\d\d$/.test(k.data)&&!isNaN(Date.parse(k.data)))c.data=k.data;
-  c.orc=tx(k.orc,20);c.orcs={};c.med={};c.t=tm(k.t);
+  c.orc=tx(k.orc,20);c.orcs={};c.med={};c.casas={};for(const f in FIN){const x=k.fin?.[f];if(typeof x==='string')c.fin[f]=tx(x,14)}if(!['sac','price'].includes(c.fin.sis))c.fin.sis='sac';if(!['5','10','20','30'].includes(c.fin.hor))c.fin.hor='10';
+  for(const[id,v]of Object.entries(ob(k.casas)?k.casas:{}).filter(e=>ob(e[1])).sort((a,b)=>(a[1].del===true)-(b[1].del===true)||tm(b[1].t)-tm(a[1].t))){if(!ob(v)||!/^[a-z][a-z0-9]{1,20}$/.test(id))continue;if(Object.keys(c.casas).length>=(v.del===true?100:60))break;const z={t:tm(v.t)};if(v.del===true)z.del=true;else{for(const[f,n]of[['nome',80],['preco',14],['area',7],['quartos',2],['banheiros',2],['cond',10],['iptu',10],['alug',10]])z[f]=tx(v[f],n);z.link=url(tx(v.link,600))}c.casas[id]=z}c.t=tm(k.t);
   for(const r in R){const p=k.cores?.[r];if(Array.isArray(p)&&p.length===2)c.cores[r]=p.map(hex);const o=tx(k.orcs?.[r],20);if(o)c.orcs[r]=o}
   if(JSON.stringify(c.cores)===VELHAS)c.cores=structuredClone(DEF.cores);
   for(const m of MD){const v=k.med?.[m[0]];if(Array.isArray(v))c.med[m[0]]=[0,1,2].map(i=>tx(v[i],6))}
@@ -554,46 +654,100 @@ function limpa(s){
 // link e arquivo com a lista. No link, os dados ficam depois do #, que o navegador não envia ao servidor
 const B64={de:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),para:u=>{let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}};
 async function le(fluxo,max){const l=fluxo.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;n+=value.length;if(n>max){l.cancel().catch(()=>{});throw Error('grande')}p.push(value)}const u=new Uint8Array(n);let i=0;for(const b of p){u.set(b,i);i+=b.length}return u}
-const pacote=()=>JSON.stringify({app:'enxoval',v:1,cfg,its});
-async function link(){try{const u=location.href.split('#')[0]+'#l='+B64.para(await le(new Blob([pacote()]).stream().pipeThrough(new CompressionStream('deflate-raw')),1e6));return u.length<6e4?u:''}catch{return''}}
+// a renda e a entrada só vão na cópia em arquivo, nunca no link
+const pacote=l=>{const{fin,...c}=cfg;return JSON.stringify({app:'enxoval',v:1,cfg:l?c:cfg,its})};
+async function link(){try{const u=location.href.split('#')[0]+'#l='+B64.para(await le(new Blob([pacote(true)]).stream().pipeThrough(new CompressionStream('deflate-raw')),1e6));return u.length<6e4?u:''}catch{return''}}
 const VL='Não consegui criar o link. Use Baixar cópia.';
 async function abreLink(){if(!location.hash.startsWith('#l='))return false;const m=location.hash.match(/^#l=([\w-]*)/);history.replaceState(null,'',location.pathname+location.search);
   try{if(!m[1]||m[1].length>6e4)throw 0;return chegou(JSON.parse(new TextDecoder().decode(await le(new Blob([B64.de(m[1])]).stream().pipeThrough(new DecompressionStream('deflate-raw')),1e6))))}catch{toast('Não consegui abrir a lista deste link. Peça para enviar de novo ou para mandar a cópia em arquivo.');return false}}
-let rec=null;
+let rec=null;const JT=$('jtt').textContent;
 const como=(c,i,f)=>{const a=cfg,b=its;cfg=c;its=i;try{return f()}finally{cfg=a;its=b}};
+// o financiamento só vem de arquivo, nunca de link. Ao juntar, fica o seu, se já preencheu
+const minha=troca=>rec.arq&&(troca||JSON.stringify({...FIN,...cfg.fin})===JSON.stringify(FIN))?rec.cfg.fin:cfg.fin||FIN;
 // em cada item vale a mudança mais recente; na casa também, e o que faltar vem da outra lista
 function junta(){
   const i={...its};for(const id in rec.its)if(!i[id]||(rec.its[id].t||0)>(i[id].t||0))i[id]=rec.its[id];
   const dela=(rec.cfg.t||0)>(cfg.t||0),[v,m]=dela?[cfg,rec.cfg]:[rec.cfg,cfg],med={...v.med};for(const k in m.med)med[k]=[0,1,2].map(i=>m.med[k][i]||med[k]?.[i]||'');
-  return{dela,its:i,cfg:{...m,med,orc:m.orc||v.orc,data:m.data||v.data,orcs:{...v.orcs,...Object.fromEntries(Object.entries(m.orcs||{}).filter(e=>e[1]))}}};
+  const casas={...cfg.casas};for(const k in rec.cfg.casas)if(!casas[k]||(rec.cfg.casas[k].t||0)>(casas[k].t||0))casas[k]=rec.cfg.casas[k];
+  return{dela,its:i,cfg:{...m,casas,fin:minha(),med,orc:m.orc||v.orc,data:m.data||v.data,orcs:{...v.orcs,...Object.fromEntries(Object.entries(m.orcs||{}).filter(e=>e[1]))}}};
 }
-function chegou(s){
+function chegou(s,arq,conta){
   if(!ob(s)||s.app!=='enxoval'||!ob(s.its)){toast('Este arquivo não é uma lista deste app.');return false}
-  rec=limpa(s);const vazio=!Object.keys(its).length&&!cfg.t,nova=como(rec.cfg,rec.its,all),j=junta(),foto=l=>new Map(l.map(i=>[i.id,JSON.stringify([i.nome,i.q,i.tem,i.preco,i.quem,i.pedir,i.obs,i.cor,i.room,i.pri])])),x=foto(all()),y=foto(como(j.cfg,j.its,all)),
-    sai=[...x.keys()].filter(k=>!y.has(k)).length,muda=[...y].filter(([k,v])=>x.get(k)!==v).length,un=n=>n===1?'1 item':n+' itens',pr=nova.filter(i=>i.ok).length;
-  $('jtx').textContent=`Ela tem ${nova.length} itens, com ${pr} ${pr===1?'pronto':'prontos'}.`+(vazio?'':` Se juntar: ${un(muda)} da sua lista ${muda===1?'muda ou entra':'mudam ou entram'} e ${un(sai)} ${sai===1?'sai':'saem'}. Moradores, camas e cores ${j.dela?'passam a ser os da lista que chegou':'continuam os seus'}.`);
-  $('jta').textContent='Só aceite lista de quem você conhece.'+(nova.some(i=>/https?:|www\.|\.com/i.test(i.nome+' '+i.obs))?' Esta traz links em nomes ou anotações: confira antes de abrir ou repassar.':'')+(vazio?'':' Trocar substitui a sua lista inteira.');
-  $('jj').hidden=$('jb').hidden=vazio;$('jr').textContent=vazio?'Abrir esta lista':'Trocar pela que chegou';$('jr').className=vazio?'big':'line';
+  rec=limpa(s);rec.arq=arq;rec.conta=conta;$('jtt').textContent=conta?'Sua conta já tem uma lista':JT;const vazio=!Object.keys(its).length&&!cfg.t,nova=como(rec.cfg,rec.its,all),j=junta(),foto=l=>new Map(l.map(i=>[i.id,JSON.stringify([i.nome,i.q,i.tem,i.preco,i.quem,i.pedir,i.obs,i.cor,i.room,i.pri])])),x=foto(all()),y=foto(como(j.cfg,j.its,all)),
+    sai=[...x.keys()].filter(k=>!y.has(k)).length,muda=[...y].filter(([k,v])=>x.get(k)!==v).length,un=n=>n===1?'1 item':n+' itens',ca=vivas(cfg),cs=ca.filter(([k])=>j.cfg.casas[k].del).length,cm=ca.filter(([k,v])=>!j.cfg.casas[k].del&&j.cfg.casas[k]!==v&&JSON.stringify({...j.cfg.casas[k],t:0})!==JSON.stringify({...v,t:0})).length,pr=nova.filter(i=>i.ok).length;
+  $('jtx').textContent=`Ela tem ${nova.length} itens, com ${pr} ${pr===1?'pronto':'prontos'}${vivas(rec.cfg).length?`, e ${vivas(rec.cfg).length} para comparar em Imóvel`:''}.`+(vazio?'':` Se juntar: ${un(muda)} da sua lista ${muda===1?'muda ou entra':'mudam ou entram'} e ${un(sai)} ${sai===1?'sai':'saem'}. Moradores, camas e cores ${j.dela?'passam a ser os da lista que chegou':'continuam os seus'}.`+(cs||cm?` Nos seus imóveis, ${cm} ${cm===1?'muda':'mudam'} e ${cs} ${cs===1?'sai':'saem'}.`:''));
+  $('jta').textContent=conta?'Juntar guarda as duas. A outra opção deixa só a lista da conta neste aparelho.'+(alheia(conta)?' Esta lista foi usada com outra conta, e a renda preenchida aqui também sai.':''):'Só aceite lista de quem você conhece.'+(vivas(rec.cfg).some(e=>e[1].link)||nova.some(i=>/https?:|www\.|\.com/i.test(i.nome+' '+i.obs))?' Esta traz links: confira antes de abrir ou repassar.':'')+(vazio?'':' Trocar substitui a sua lista inteira.');
+  $('jj').textContent='Juntar com a minha';$('jj').hidden=$('jb').hidden=vazio;$('jr').textContent=vazio?'Abrir esta lista':conta?'Usar só a da conta':'Trocar pela que chegou';$('jr').className=vazio?'big':'line';
   if(!$('jt').open)$('jt').showModal();return true;
 }
-function poe(c,i,t){const oc=cfg,oi=its,on=novo,vazio=!Object.keys(its).length&&!cfg.t;cfg=c;its=i;novo=false;if($('wz').open)$('wz').close();$('jt').close();render();put('tudo');
-  toast(t,['Desfazer',()=>{cfg=oc;its=oi;novo=on;render();if(vazio&&on){try{localStorage.removeItem('enxoval')}catch{}wopen()}else put('tudo')}])}
-$('jj').onclick=()=>{const j=junta();if(Object.keys(j.its).length>MAX)return toast('As duas listas juntas passam do limite de itens.');poe(j.cfg,j.its,'Listas juntas.')};
-$('jr').onclick=()=>poe(rec.cfg,rec.its,'Lista aberta.');
-$('jn').onclick=()=>$('jt').close();$('jb').onclick=()=>$('tb').click();$('jt').onclose=()=>{if($('jt').open)return;rec=null;if(novo&&!Object.keys(its).length&&!cfg.t&&!$('wz').open)wopen()};
+function poe(c,i,t,troca){const oc=cfg,oi=its,on=novo,vazio=!Object.keys(its).length&&!cfg.t,cta=rec?.conta,od=dono;if(cta){doDono(cta);guarda('enxoval-base',null);espera=Date.now()+8000;cs='';rec.conta=null;conta()}else if(troca&&ses())({cfg:c,its:i}=vence(c,i));cfg=c;its=i;novo=false;if($('wz').open)$('wz').close();$('jt').close();render();put('tudo');
+  toast(t,['Desfazer',()=>{const v=ses()&&!cta&&!vazio?vence(oc,oi):{cfg:oc,its:oi};if(cta||ses()&&vazio)sair();if(cta){espera=0;doDono(od)}cfg=v.cfg;its=v.its;novo=on;render();if(vazio&&on){try{localStorage.removeItem('enxoval')}catch{}wopen()}else put('tudo')}])}
+$('jj').onclick=()=>{const j=junta();if(Object.keys(j.its).length>MAX)return toast('As duas listas juntas passam do limite de itens.');if(vivas(j.cfg).length>60)return toast('As duas listas juntas passam de 60 imóveis.');poe(j.cfg,j.its,'Listas juntas.')};
+$('jr').onclick=()=>poe({...rec.cfg,fin:alheia(rec.conta)?FIN:minha(true)},rec.its,'Lista aberta.',true);
+const largou=()=>{if(rec?.conta){rec.conta=null;sair();toast('Você saiu da conta. Sua lista continua neste aparelho.')}};
+$('jn').onclick=()=>{$('jt').close();largou();rec=null};$('jb').onclick=()=>$('tb').click();$('jt').onclose=()=>{if($('jt').open)return;largou();rec=null;if(novo&&!Object.keys(its).length&&!cfg.t&&!$('wz').open)wopen()};
 $('tz').onclick=async()=>{const u=await link();zap(u&&'Esta é a minha lista do enxoval. Abra para ver e juntar com a sua:\n'+u,VL)};
 $('tl').onclick=async()=>copia(await link(),VL);
 $('tb').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([pacote()],{type:'application/json'}));a.href=u;a.download='enxoval-casa-nova.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);toast('Cópia baixada.')};
 $('ta').onclick=()=>$('tf').click();
-$('tf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>1e6)throw 0;chegou(JSON.parse(await f.text()))}catch{toast('Não consegui abrir este arquivo.')}};
+$('tf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>1e6)throw 0;chegou(JSON.parse(await f.text()),true)}catch{toast('Não consegui abrir este arquivo.')}};
 addEventListener('hashchange',()=>{if(ready&&mode==='local')abreLink()});
+// conta (opcional): entrar com Google e guardar a lista no Supabase. Sem url e chave, nada disto aparece.
+// A chave é a pública (sb_publishable_); quem protege os dados são as regras do banco.sql
+const SB={url:'',key:''};
+const comConta=()=>mode!=='nuvem'&&!window.claude?.use&&!!SB.url&&SB.key.startsWith('sb_publishable_');
+const guarda=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}},pega=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const ses=()=>{if(!comConta())return null;try{const s=JSON.parse(pega('enxoval-conta')||'null');return ob(s)&&typeof s.r==='string'&&typeof s.id==='string'?s:null}catch{return null}};
+const pede=(p,o={},tk)=>fetch(SB.url+p,{cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),...o,headers:{apikey:SB.key,...(tk?{Authorization:'Bearer '+tk}:{}),...(o.body?{'Content-Type':'application/json'}:{}),...o.headers}});
+const abreSes=j=>{if(!j?.access_token||!j.refresh_token||!j.user?.id)throw Error('sessao');guarda('enxoval-conta',JSON.stringify({a:j.access_token,r:j.refresh_token,e:Date.now()+(j.expires_in||3600)*1000,id:j.user.id,m:String(j.user.email||'').slice(0,120)}));return j.access_token};
+let cs='',rel=0,indo=null,denovo=false,espera=0;
+// de quem é a lista que esta aba tem na memória. Se outra aba trocar de conta, esta recarrega
+let dono=pega('enxoval-dono');
+const doDono=id=>{dono=id;guarda('enxoval-dono',id)},trocou=()=>comConta()&&pega('enxoval-dono')!==dono,alheia=id=>!!id&&!!dono&&dono!==id;
+// casa: compara com a última versão igual nos dois lados e só leva o que mudou. Se os dois mudaram o mesmo campo, vale o mais recente
+function tres(z,a,r,meu){const o={},f=v=>igual(v??null);for(const k of new Set([...Object.keys(a),...Object.keys(r)])){const x=a[k],y=r[k],b=z[k],v=f(x)===f(y)||f(x)===f(b)?y:f(y)===f(b)?x:ob(x)&&ob(y)?tres(ob(b)?b:{},x,y,meu):meu?x:y;if(v!==undefined)o[k]=v}return o}
+const ultima=id=>{try{const b=JSON.parse(pega('enxoval-base')||'null');return b?.id===id&&ob(b.c)?b.c:null}catch{return null}},lembra=(id,c)=>guarda('enxoval-base',JSON.stringify({id,c}));
+function sair(){guarda('enxoval-conta',null);clearTimeout(rel);cs='';conta()}
+function conta(){$('conta').hidden=$('pvl').hidden=!comConta();if(!comConta())return;const s=ses();$('apc').hidden=!s;$('cst').textContent=s?`Você entrou como ${s.m||'sua conta Google'}. ${cs||'Sua lista fica guardada na conta.'}`:'Opcional. Entre para guardar a lista na internet e abrir a mesma em outro aparelho. Sem entrar, tudo continua só neste navegador.';$('cen').hidden=!!s;$('csi').hidden=$('cap').hidden=!s}
+async function chave(){const s=ses();if(!s)throw Error('fora');if(s.e-Date.now()>60000)return s.a;
+  const f=async()=>{const n=ses();if(!n)throw Error('fora');if(n.e-Date.now()>60000)return n.a;const x=await pede('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:n.r})});if(x.status===400||x.status===401||x.status===403){sair();toast('Sua entrada venceu. Entre de novo na aba Casa.');throw Error('fora')}if(!x.ok)throw Error('rede');const j=await x.json();if(ses()?.id!==n.id)throw Error('fora');return abreSes(j)};
+  return navigator.locks?navigator.locks.request('enxoval-conta',f):f()}
+async function entrar(){try{const v=B64.para(crypto.getRandomValues(new Uint8Array(48))),d=B64.para(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v))));sessionStorage.setItem('enxoval-pkce',v);location.href=SB.url+'/auth/v1/authorize?'+new URLSearchParams({provider:'google',redirect_to:location.origin+location.pathname,code_challenge:d,code_challenge_method:'s256'})}catch{toast('Não consegui abrir a entrada do Google neste navegador.')}}
+async function volta(){const q=new URLSearchParams(location.search),c=q.get('code'),e=q.get('error');if(!c&&!e)return;const v=sessionStorage.getItem('enxoval-pkce');sessionStorage.removeItem('enxoval-pkce');history.replaceState(null,'',location.pathname);
+  try{if(!c||!v)throw 0;const x=await pede('/auth/v1/token?grant_type=pkce',{method:'POST',body:JSON.stringify({auth_code:c,code_verifier:v})});if(!x.ok)throw 0;abreSes(await x.json());view='casa';render()}catch{toast('Não consegui entrar. Tente de novo.')}}
+// a renda e a entrada não vão para a conta. Chaves em ordem, porque o banco devolve em outra
+const nuvem=(c,i)=>{const{cfg:{fin,...x},its:y}=limpa({cfg:c,its:i});return{cfg:x,its:y}},igual=o=>JSON.stringify(o,(k,v)=>ob(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+// ao trocar a lista inteira: marca tudo como mudado agora, para a lista antiga não voltar da conta
+function vence(c,i){const t=Date.now(),n={},k={};for(const id in its)if(!i[id])n[id]=L.some(l=>l[0]===id)?{t}:{...its[id],del:true,t};for(const id in i)n[id]={...i[id],t};for(const id in cfg.casas)if(!c.casas?.[id])k[id]={del:true,t};for(const id in c.casas)k[id]={...c.casas[id],t};return{cfg:{...c,casas:k,t},its:n}}
+function agenda(){if(!ready||!ses())return;clearTimeout(rel);rel=setTimeout(sinc,Math.max(2000,espera-Date.now()+100))}
+function sinc(){if(!ses())return Promise.resolve();if(indo){denovo=true;return indo}if(Date.now()<espera){agenda();return Promise.resolve()}clearTimeout(rel);
+  return indo=(async()=>{try{do{denovo=false;await umaVez()}while(denovo&&ses())}catch(e){if(ses())cs=e.message==='grande'?'A lista ficou grande demais para a conta. Ela continua salva neste aparelho.':'Sem conexão com a conta agora. A lista está salva neste aparelho.'}finally{indo=null;conta()}})()}
+async function umaVez(){for(let n=0;n<4;n++){
+  const s=ses(),tk=await chave(),u='/rest/v1/listas?user_id=eq.'+encodeURIComponent(s.id),x=await pede(u+'&select=dados,versao',{},tk);if(!x.ok)throw Error('rede');const l=(await x.json())[0];if(ses()?.id!==s.id)return;if(trocou())return location.reload();
+  const semNada=!Object.keys(its).length&&!cfg.t;if(!l&&!semNada&&alheia(s.id)){if(!rec&&!document.querySelector('dialog[open]')&&chegou({app:'enxoval',cfg:{},its:{}},false,s.id)){$('jtt').textContent='De quem é esta lista?';$('jtx').textContent='A lista deste aparelho foi usada com outra conta. A sua ainda não tem lista.';$('jta').textContent='Se guardar, ela vai para a sua conta. Se começar vazia, esta lista e a renda preenchida aqui saem deste aparelho.';$('jj').textContent='Guardar na minha conta';$('jr').textContent='Começar vazia'}cs='Falta escolher o que fazer com a lista deste aparelho.';return}
+  if(l){const vazio=semNada;
+    if(!vazio&&dono!==s.id){if(!rec&&!document.querySelector('dialog[open]')){rec=null;if(!chegou({app:'enxoval',cfg:l.dados.cfg,its:l.dados.its},false,s.id))throw Error('rede')}cs='Falta escolher o que fazer com a lista deste aparelho.';return}
+    const g=rec;rec={...limpa(l.dados)};let j,m;try{j=junta();const b=!vazio&&ultima(s.id),A=nuvem(cfg,{}).cfg,B=nuvem(l.dados.cfg,{}).cfg;m=j.dela||vazio?rec.cfg:cfg;if(b){for(const o of[b,A,B])delete o.casas;const ta=A.t||0,tb=B.t||0;delete A.t;delete B.t;delete b.t;const x=tres(b,A,B,ta>tb);m={...x,t:igual(x)===igual(B)?tb:Math.max(ta,tb)+(igual(x)===igual(A)?0:1)}}}finally{rec=g}
+    const c={...m,casas:j.cfg.casas,fin:cfg.fin||FIN};
+    if(igual(nuvem(c,j.its))!==igual(nuvem(cfg,its))){cfg=c;its=j.its;novo=false;try{localStorage.setItem('enxoval',JSON.stringify({cfg,its}))}catch{}if($('wz').open&&vazio)$('wz').close();render()}
+  }
+  doDono(s.id);const d=nuvem(cfg,its);if(l&&igual(d)===igual(nuvem(l.dados.cfg,l.dados.its))){lembra(s.id,d.cfg);cs='';return}
+  if(!l&&!Object.keys(its).length&&!cfg.t){cs='';return}
+  const y=await pede(l?u+'&versao=eq.'+l.versao:'/rest/v1/listas',{method:l?'PATCH':'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(l?{dados:d,versao:l.versao+1,mudou:new Date().toISOString()}:{user_id:s.id,dados:d})},tk);
+  if(y.status===409)continue;if(y.status===400||y.status===413)throw Error('grande');if(!y.ok)throw Error('rede');if((await y.json()).length){lembra(s.id,d.cfg);cs='';return}
+}throw Error('rede')}
+$('cen').onclick=$('we').onclick=entrar;
+$('csi').onclick=async()=>{const b=$('csi');b.disabled=true;await Promise.race([chave().then(tk=>pede('/auth/v1/logout?scope=local',{method:'POST'},tk)).catch(()=>{}),new Promise(f=>setTimeout(f,4000))]);b.disabled=false;sair();toast('Você saiu. A lista continua neste aparelho.')};
+$('cap').onclick=()=>$('ac').showModal();$('acn').onclick=()=>$('ac').close();
+$('acs').onclick=async()=>{const b=$('acs');b.disabled=true;try{clearTimeout(rel);const tk=await chave();if(indo)await indo;const x=await pede('/rest/v1/rpc/apagar_conta',{method:'POST',body:'{}'},tk);if(!x.ok)throw 0;$('ac').close();sair();doDono(null);guarda('enxoval-base',null);toast('Conta apagada. A lista continua neste aparelho.')}catch{toast('Não consegui apagar a conta. Confira a internet e tente de novo.')}b.disabled=false};
+addEventListener('online',()=>sinc());document.addEventListener('visibilitychange',()=>{if(ready&&!document.hidden)sinc()});addEventListener('storage',e=>{if(e.key==='enxoval-conta')conta();if(e.key==='enxoval-dono'&&trocou())location.reload()});
 // carregar
 const lock=v=>{for(const e of document.querySelectorAll('[data-lock]'))e.inert=v};
 function start(d){
-  if(R[d?.cr]){({cr,alvo,fil}=d);if(['lista','comprar','cores','casa','gastos'].includes(d.view))view=d.view;if(!F.some(f=>f[0]===fil))fil='falta';ab=d.ab||ab;$('busca').value=d.busca||''}
+  if(R[d?.cr]){({cr,alvo,fil}=d);if(['lista','comprar','cores','casa','gastos','imovel'].includes(d.view))view=d.view;if(!F.some(f=>f[0]===fil))fil='falta';ab=d.ab||ab;$('busca').value=d.busca||''}
   lock(true);render();
-  const go=()=>{if(ready)return;ready=true;lock(false);render();if(d?.ed)abre(d.eid,d.ed);else if(d?.wz)wopen(d.wz);else{const w=()=>{if(novo&&!Object.keys(its).length)wopen()};mode==='local'&&location.hash.startsWith('#l=')?abreLink().then(x=>x||w()):w()}};
-  const local=()=>{mode='local';novo=true;$('apaga').hidden=$('troca').hidden=false;try{const s=JSON.parse(localStorage.getItem('enxoval')||'null');if(ob(s)){novo=false;({cfg,its}=limpa(s))}}catch{}$('modo').textContent='Sua lista fica salva só neste navegador, a não ser que você envie por link ou baixe uma cópia. Ela não é enviada para nós. Quem usar este aparelho também consegue ver. Limpar os dados do navegador apaga tudo. Ao tocar em um link de loja ou do WhatsApp, o nome do item ou a lista vai para eles. O site fica hospedado no GitHub, que registra o endereço IP de quem acessa. Não usamos cookies nem estatísticas.';go()};
+  const go=()=>{if(ready)return;ready=true;lock(false);render();if(d?.ed)abre(d.eid,d.ed);else if(d?.wz)wopen(d.wz);else{const w=()=>{if(novo&&!Object.keys(its).length)wopen()};conta();mode==='local'&&location.hash.startsWith('#l=')?abreLink().then(x=>x||w()):comConta()?volta().then(()=>{conta();return sinc()}).then(()=>{if(!$('jt').open)w()}):w()}};
+  const local=()=>{mode='local';novo=true;$('apaga').hidden=$('troca').hidden=false;try{const s=JSON.parse(localStorage.getItem('enxoval')||'null');if(ob(s)){novo=false;({cfg,its}=limpa(s))}}catch{}$('modo').textContent='Sua lista, os imóveis e a renda ficam salvos só neste navegador, a não ser que você envie por link ou baixe uma cópia. Nada é enviado para nós. Quem usar este aparelho também consegue ver. Limpar os dados do navegador apaga tudo. Ao tocar em um link de anúncio, você abre o site dele. Ao tocar em um link de loja ou do WhatsApp, o nome do item ou a lista vai para eles. O site fica hospedado no GitHub, que registra o endereço IP de quem acessa. Não usamos cookies nem estatísticas.';if(comConta())$('modo').textContent=$('modo').textContent.replace('ficam salvos só neste navegador, a não ser que você envie por link ou baixe uma cópia. Nada é enviado para nós.','ficam salvos neste navegador. Se você entrar com o Google, a lista e os imóveis também ficam guardados na sua conta, no Supabase, junto com o seu nome, e-mail e foto do Google. Usamos isso só para você abrir a sua lista. Quem cuida do app consegue acessar o banco. Vai junto o que você escreveu na lista, como os nomes de quem vai dar presentes. O banco fica em São Paulo e guarda tudo até você tocar em Apagar conta. A renda e a entrada não vão para a conta.');go()};
   if(!window.claude?.use)return local();
   const slow=setTimeout(()=>{if(!ready)$('resumo').textContent='Está demorando para abrir sua lista. Confira a internet.'},10000);
   const err=()=>{clearTimeout(slow);if(!ready)$('resumo').textContent='Não consegui abrir sua lista. Recarregue a página.'};
