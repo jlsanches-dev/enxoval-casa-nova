@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enxoval da casa nova</title>
+<meta name="claude:search" content="App de lista de enxoval para quem está se mudando. A pessoa responde quatro perguntas, escolhe as cores de cada cômodo numa casinha ilustrada e recebe a lista com quantidades calculadas, em abas Lista, Cores, Casa e Gastos. Dá para marcar o que comprou, anotar preço, presente e orçamento, e copiar a lista. Também: checklist de mudança, lista de casa nova, housewarming checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#22101e);--ink:light-dark(#361230,#fbeaf3);--soft:light-dark(#765a70,#c9a9bf);--line:light-dark(#e8dbe4,#4a2c43);--sun:light-dark(#ffd257,#4a1c40);--pop:light-dark(#d5321f,#ff8a75);--on:light-dark(#fff,#22101e);--field:light-dark(#fff,#331a2d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px)}h2{font-size:28px}h3{font-size:21px}p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:12px}
+input:not([type=checkbox],[type=color]),select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.big{background:var(--ink);color:var(--bg);font-weight:600;padding:10px 18px}
+.line{border:1.5px solid currentColor;font-weight:600;padding:9px 16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--ink);padding:6px 14px;border-radius:99px;font-weight:500}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.small{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+nav{position:fixed;inset:auto 0 0;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;padding:6px 2px;color:var(--soft)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{background:var(--sun);color:var(--ink)}
+body{padding-bottom:84px}.v{display:none}
+body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body[data-v=gastos] .gastos{display:block}
+@media(min-width:860px){nav{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:8px}nav button{display:flex;align-items:center;gap:8px;padding:6px 20px;font-size:16px}body{padding:0}}
+</style>
+<nav data-lock aria-label="Partes do app">
+<button data-v="lista"><svg viewBox="0 0 24 24"><path d="m3 6 1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17M11 6h10M11 12h10M11 18h10"/></svg>Lista</button>
+<button data-v="cores"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v6h-8v3M10.500 16h3v5h-3z"/></svg>Cores</button>
+<button data-v="casa"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></svg>Casa</button>
+<button data-v="gastos"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l13-4v4M16 13.500h1"/></svg>Gastos</button></nav>
+
+<style>
+#top{background:var(--sun);padding-block:clamp(20px,3vw,40px)}
+#top .in{display:grid;gap:18px}
+#house{display:block;width:100%;height:auto;max-width:560px;margin:auto}
+#house g[data-r]{cursor:pointer}
+#house text{font:600 13px Figtree,sans-serif;fill:#361230}#house .n{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#house .wall{stroke:#361230;stroke-width:2;transition:fill .3s}
+[data-v=cores] #house .sel .wall{stroke:#d5321f;stroke-width:4}[data-v=cores] #house .n{display:none}
+.a{fill:var(--a);transition:fill .3s}.b{fill:var(--b);transition:fill .3s}.w{fill:#fff}.d{fill:#361230}.m{fill:#c9b3a0}
+.wl{fill:color-mix(in srgb,var(--a) 20%,#fff)}
+.prog{height:16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden;margin:12px 0 8px}.prog i{display:block;height:100%;background:var(--pop);transition:width .3s}
+#resumo{font:700 24px/1.2 Gabarito,sans-serif;margin-top:10px}
+#cores>*+*{margin-top:14px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+.sw button,.sw label{height:44px;border-radius:12px;border:2px solid #36123055;position:relative}
+.sw [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.sw label{display:grid;place-items:center;background:conic-gradient(#e44,#fc3,#4b6,#38d,#a4c,#e44);overflow:hidden}
+.sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%}
+.combo{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
+.combo button{display:flex;align-items:center;gap:8px;background:var(--bg);padding:6px 10px 6px 8px;font-size:15px;text-align:left}
+dialog .combo button{border:1.5px solid var(--line)}.combo [aria-pressed=true]{outline:3px solid var(--pop)}
+.duo{display:flex;flex:none}.duo i{width:20px;height:28px}.duo i:first-child{border-radius:7px 0 0 7px}.duo i:last-child{border-radius:0 7px 7px 0}
+#alvo{display:grid;grid-template-columns:1fr 1fr}#alvo button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:6px 8px}#alvo i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0005}
+@media(min-width:860px){#top .in{grid-template-columns:1.1fr 1fr;align-items:center;gap:20px 48px}#house{grid-row:1;grid-column:1}#top .v,#top header{grid-column:2}[data-v=cores] #top header{display:none}}
+@media(max-width:859px){[data-v=cores] #top header{display:none}[data-v=cores] #house{max-width:330px}}
+[data-v=casa] #top,[data-v=gastos] #top{display:none}
+</style>
+<section class="band" id="top"><div class="in">
+<header><h1>Enxoval da casa nova</h1><p id="resumo" aria-live="polite">Abrindo sua lista…</p><div class="prog"><i id="pg" style="width:0"></i></div><p id="sub"></p></header>
+<svg id="house" viewBox="0 0 360 304" role="group" aria-label="Casa com os cômodos nas cores escolhidas">
+<rect x="262" y="8" width="26" height="46" fill="#d5321f"/><path d="M8 62 180 4 352 62Z" fill="#361230"/><circle cx="180" cy="38" r="11" fill="#ffd257"/>
+<rect x="18" y="60" width="324" height="226" fill="#361230"/>
+<g data-r="quarto"><rect class="wall wl" x="22" y="64" width="190" height="108"/>
+<rect class="b" x="148" y="74" width="44" height="42" rx="3"/><rect class="w" x="153" y="79" width="34" height="32"/>
+<rect class="m" x="34" y="104" width="10" height="66" rx="3"/><rect class="m" x="36" y="154" width="122" height="12"/><rect class="w" x="42" y="136" width="116" height="20" rx="5"/><rect class="b" x="46" y="122" width="32" height="17" rx="6"/><path class="a" d="M78 134q40-9 74-2 9 2 9 12v18H78Z"/><path class="b" d="M124 131q16-1 28 1 9 2 9 12v18h-37Z"/>
+<rect class="m" x="172" y="142" width="26" height="28"/><path class="a" d="M176 130h18l-4-14h-10Z"/><rect class="d" x="184" y="130" width="2" height="12"/></g>
+<g data-r="banheiro"><rect class="wall wl" x="216" y="64" width="122" height="108"/>
+<rect class="w" x="228" y="140" width="66" height="24" rx="11"/><path d="M294 90v-6h-10" fill="none" stroke="#361230" stroke-width="2"/><rect class="d" x="293" y="86" width="2" height="54"/>
+<rect class="d" x="232" y="104" width="46" height="3"/><rect class="a" x="235" y="105" width="19" height="32"/><rect class="b" x="257" y="105" width="17" height="24"/>
+<rect class="w" x="306" y="134" width="24" height="8" rx="3"/><rect class="w" x="314" y="142" width="8" height="28"/><circle cx="318" cy="110" r="12" fill="#fff" stroke="#361230" stroke-width="2"/><rect class="b" x="232" y="166" width="58" height="5" rx="2"/></g>
+<g data-r="sala"><rect class="wall wl" x="22" y="176" width="112" height="108"/>
+<rect class="b" x="34" y="202" width="24" height="18"/><rect class="b" x="64" y="198" width="16" height="22"/>
+<rect class="a" x="32" y="232" width="78" height="28" rx="8"/><rect class="a" x="27" y="246" width="88" height="26" rx="7"/><rect class="b" x="38" y="236" width="20" height="18" rx="4"/><rect class="w" x="84" y="236" width="20" height="18" rx="4"/><rect class="b" x="30" y="277" width="92" height="5" rx="2"/><path d="M124 274v-44" stroke="#361230" stroke-width="2"/><path class="b" d="M117 230h14l-4-13h-6Z"/></g>
+<g data-r="cozinha"><rect class="wall wl" x="138" y="176" width="118" height="108"/>
+<rect class="a" x="148" y="200" width="38" height="22"/><rect class="a" x="189" y="200" width="24" height="22"/><path d="M167 200v22" stroke="#fff" stroke-width="1.5"/>
+<rect class="w" x="144" y="242" width="80" height="6"/><rect class="a" x="146" y="248" width="42" height="34"/><rect class="d" x="190" y="248" width="32" height="34"/><rect x="195" y="258" width="22" height="16" fill="#ffd257"/><rect class="b" x="194" y="229" width="24" height="13" rx="2"/><rect class="d" x="190" y="232" width="32" height="2"/>
+<rect class="w" x="228" y="212" width="24" height="70" rx="3"/><path d="M228 236h24M232 220v9M232 243v14" stroke="#361230" stroke-width="1.5"/><circle class="b" cx="158" cy="236" r="6"/></g>
+<g data-r="lavanderia"><rect class="wall wl" x="260" y="176" width="78" height="108"/>
+<rect class="w" x="268" y="240" width="38" height="42" rx="3"/><circle class="a" cx="287" cy="264" r="12"/><circle cx="287" cy="264" r="7" fill="#fff"/><circle class="b" cx="274" cy="246" r="2.5"/>
+<path d="M264 208h70" stroke="#361230"/><rect class="a" x="270" y="208" width="18" height="22"/><rect class="b" x="294" y="208" width="14" height="17"/><path class="b" d="M313 262h20l-3 20h-14Z"/><path d="M328 262v-40" stroke="#361230" stroke-width="2"/></g>
+<rect x="0" y="286" width="360" height="6" fill="#361230"/>
+</svg>
+<div id="cores" class="v cores" data-lock><h2>Cores: <span id="crn">Quarto</span></h2>
+<p>Toque num cômodo da casinha para pintar.</p>
+<div class="combo" id="combo"></div>
+<p style="font-weight:600">Ou escolha cor por cor</p>
+<div id="alvo" class="chips" role="group" aria-label="Qual cor mudar"><button data-t="0"><i></i>Principal</button><button data-t="1"><i></i>Destaque</button></div>
+<div class="sw" id="sw"></div>
+<button class="big" id="todos" style="width:100%">Usar na casa toda</button></div>
+</div></section>
+
+<style>
+#ferr{display:grid;gap:12px}#fil{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 6px}#fil button{flex:none}
+#lista{display:grid;gap:4px;margin-top:8px}
+#lista section{scroll-margin-top:70px}
+.rh{width:100%;display:grid;grid-template-columns:auto 1fr auto 20px;align-items:center;gap:12px;padding:14px 0;text-align:left;border-radius:0;border-bottom:2px solid var(--ink)}
+.rh>svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.5;transition:transform .2s}.rh[aria-expanded=true]>svg{transform:rotate(180deg)}
+.rh>span:nth-child(2){font:700 21px/1.1 Gabarito,sans-serif}
+.ph{font-weight:600;color:var(--pop);padding:14px 0 4px}.ph~.ph{color:var(--soft)}
+.it{display:grid;grid-template-columns:48px 1fr auto;align-items:center;border-bottom:1px solid var(--line)}
+.it input{appearance:none;width:30px;height:30px;margin:9px 9px 9px 0;border:2px solid var(--soft);border-radius:50%;background:var(--field);cursor:pointer}
+.it input:checked{background:var(--pop) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='m4 12 6 6L20 6'/%3E%3C/svg%3E");border-color:var(--pop)}
+.nm{text-align:left;padding:11px 4px;line-height:1.35;border-radius:6px;min-height:54px}.it b{font-weight:600}
+.it small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;color:var(--soft)}.it small i{display:inline-block;width:13px;height:13px;border-radius:4px;border:1px solid #0004;vertical-align:-2px;margin-right:4px}
+.mais{border:1.5px solid var(--line);font-weight:600;padding:4px 12px;white-space:nowrap}.ok b{text-decoration:line-through;color:var(--soft)}
+#acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:28px}
+</style>
+<section class="band v lista" data-lock style="padding-top:18px"><div class="in">
+<div id="ferr"><div class="chips" id="fil" role="group" aria-label="Mostrar"></div><input id="busca" type="search" placeholder="Buscar item" aria-label="Buscar item"></div>
+<div id="lista"></div>
+<div id="acoes"><button class="big" id="novo">Adicionar item</button><button class="line" id="cpf">Copiar o que falta comprar</button><button class="line" id="cpp">Copiar lista de presentes</button></div>
+</div></section>
+
+<style>
+.gente{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:12px}
+.st{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.st b{font-weight:600}.st div{display:flex;align-items:center;gap:4px;flex:none}
+.st button{width:46px;border:1.5px solid var(--ink);font-size:22px;line-height:1}.st output{font:700 28px/1 Gabarito,sans-serif;min-width:44px;text-align:center}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px}
+label{display:block;font-weight:600}label :is(input,select){margin-top:6px;font-weight:400}
+</style>
+<div class="v casa" data-lock><section class="band" style="background:var(--sun)"><div class="in"><h2>Sua casa</h2><p style="margin-top:6px">Mude aqui e as quantidades da lista se ajustam sozinhas.</p><div class="gente" id="gente"></div></div></section>
+<section class="band"><div class="in"><div class="campos"><label for="cama">Tamanho da cama de casal<select id="cama"><option value="casal">Casal (138 × 188 cm)</option><option value="queen">Queen (158 × 198 cm)</option><option value="king">King (193 × 203 cm)</option></select></label>
+<label for="data">Dia da mudança<input type="date" id="data"></label></div>
+<button class="line" id="refaz" style="margin-top:22px">Responder às perguntas de novo</button><p class="small" id="modo" style="margin-top:16px"></p></div></section></div>
+
+<style>
+#nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:18px}#nums strong{display:block;font:700 30px/1.1 Gabarito,sans-serif}
+#bar{height:16px;border-radius:9px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden;display:flex;margin-top:18px}
+#bar i{background:light-dark(#ffd257,#b8860b)}#bar i+i{background:light-dark(#ff8a75,#d5321f)}
+#semp button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-weight:600}#semp span{color:var(--pop);flex:none}
+</style>
+<div class="v gastos" data-lock><section class="band" style="background:var(--ink);color:var(--bg)"><div class="in"><h2>Gastos</h2><div id="nums"><div>Já gastou<strong id="g1"></strong></div><div>Falta gastar<strong id="g2"></strong></div><div><span id="g3l">Sobra</span><strong id="g3"></strong></div></div><div id="bar"><i></i><i></i></div></div></section>
+<section class="band"><div class="in"><label for="orc">Quanto dá para gastar (R$)<input id="orc" inputmode="decimal" placeholder="Ex.: 3000"></label>
+<h3 style="margin-top:30px">Anote os preços</h3><p class="small" id="g4" style="margin:6px 0 8px"></p><div id="semp"></div></div></section></div>
+
+<style>
+dialog{border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));max-height:90dvh;overflow:auto;background:var(--bg);color:var(--ink)}
+dialog h2{outline:0}dialog::backdrop{background:#22101ecc}dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}details>*+*{margin-top:12px}
+.pe{display:flex;gap:10px;margin-top:20px}.pe .big{flex:1}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 16px;display:flex;align-items:center;min-height:50px;z-index:5;font-size:15px;line-height:1.3}#toast[hidden]{display:none}#toast button{font-weight:600;text-decoration:underline;padding:0 10px}@media(min-width:860px){#toast{bottom:20px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><form id="ed"><h2 id="dt" tabindex="-1" autofocus>Editar item</h2>
+<label for="e-nome">Nome<input id="e-nome" required maxlength="80"></label>
+<div class="two"><label for="e-q">Preciso de<input id="e-q" type="number" min="1" max="999" inputmode="numeric"></label><label for="e-tem">Já tenho<input id="e-tem" type="number" min="0" max="999" inputmode="numeric"></label></div>
+<p class="small" id="e-auto"></p>
+<label for="e-preco">Preço de cada um (R$)<input id="e-preco" inputmode="decimal" placeholder="Ex.: 39,90"></label>
+<label for="e-quem">Vai ganhar? De quem?<input id="e-quem" maxlength="60" placeholder="Deixe vazio se for comprar"></label>
+<details id="e-mais"><summary>Cor, cômodo e anotação</summary>
+<label for="e-cor">Cor<select id="e-cor"></select></label>
+<div class="two"><label for="e-room">Cômodo<select id="e-room"></select></label><label for="e-pri">Quando comprar<select id="e-pri"><option value="1">Antes de mudar</option><option value="2">Primeiro mês</option><option value="3">Pode esperar</option></select></label></div>
+<label for="e-obs">Anotação<input id="e-obs" maxlength="160" placeholder="Loja, modelo, medida"></label></details>
+<div class="pe" style="margin:0"><button type="button" class="line" id="e-x">Cancelar</button><button class="big">Salvar</button></div><button type="button" id="e-del" style="color:var(--pop);font-weight:600">Tirar da lista</button></form></dialog>
+<dialog id="wz" aria-labelledby="wt"><p class="small" id="wp"></p><h2 id="wt" tabindex="-1" autofocus style="margin:4px 0 8px"></h2><div id="wb"></div><div class="pe"><button class="line" id="wv"></button><button class="big" id="wn"></button></div></dialog>
+<dialog id="cp" aria-labelledby="ct"><h2 id="ct">Copie o texto</h2><textarea id="ctx" readonly rows="12" style="width:100%;font:inherit;margin:12px 0;background:var(--field);color:inherit"></textarea><button class="big" id="cx">Fechar</button></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const R={quarto:'Quarto',banheiro:'Banheiro',sala:'Sala',cozinha:'Cozinha',lavanderia:'Lavanderia'};
+const C=[['Branco','#ffffff'],['Off-white','#f3ead9'],['Bege','#d9bf9c'],['Caramelo','#b8743a'],['Marrom','#6b4330'],['Terracota','#c65b3c'],['Vermelho','#c62828'],['Rosa','#eba0b2'],['Amarelo','#f2b830'],['Verde sálvia','#9caf88'],['Verde escuro','#2f5d46'],['Azul claro','#9cc7dd'],['Azul-marinho','#22395e'],['Lilás','#b49ad0'],['Cinza','#9a9a9a'],['Preto','#222222']];
+const K=[['Aconchego','#d9bf9c','#c65b3c'],['Natural','#9caf88','#f3ead9'],['Praia','#9cc7dd','#d9bf9c'],['Preto e branco','#222222','#ffffff'],['Clássica','#22395e','#f3ead9'],['Romântica','#eba0b2','#ffffff'],['Alegre','#f2b830','#22395e'],['Moderna','#9a9a9a','#f2b830']];
+// id, cômodo, nome, prioridade, quantidade(moradores p, visitas v, camas c/s, banheiros b), cor (a, b ou vazio), dica
+const L=[
+['jogo-casal','quarto','Jogo de cama de casal',1,x=>x.c*3,'a','Um em uso, um lavando, um guardado','c'],
+['jogo-solt','quarto','Jogo de cama de solteiro',1,x=>x.s*3,'a','Colchão 88 × 188 cm'],
+['travesseiro','quarto','Travesseiro',1,x=>x.p+x.v,'',''],
+['cap-trav','quarto','Capa protetora de travesseiro',2,x=>x.p+x.v,'',''],
+['prot-casal','quarto','Protetor de colchão de casal',1,x=>x.c,'','','c'],
+['prot-solt','quarto','Protetor de colchão de solteiro',1,x=>x.s,'',''],
+['edredom-casal','quarto','Edredom de casal',1,x=>x.c,'a','','c'],
+['edredom-solt','quarto','Edredom de solteiro',1,x=>x.s,'a',''],
+['coberta','quarto','Cobertor ou manta',2,x=>x.c+x.s+Math.ceil(x.v/2),'b',''],
+['colcha','quarto','Colcha ou cobre-leito',3,x=>x.c+x.s,'b',''],
+['fronha','quarto','Fronha avulsa',3,x=>x.p*2,'b','50 × 70 cm'],
+['cortina-q','quarto','Cortina blackout',2,x=>Math.max(1,x.c+Math.ceil(x.s/2)),'a','Meça a janela antes'],
+['cabide','quarto','Cabide',1,x=>x.p*30,'',''],
+['abajur','quarto','Abajur',3,x=>x.c*2+x.s,'b',''],
+['tapete-q','quarto','Tapete de quarto',3,x=>x.c+x.s,'b',''],
+['t-banho','banheiro','Toalha de banho',1,x=>x.p*3+x.v,'a','70 × 140 cm'],
+['t-rosto','banheiro','Toalha de rosto',1,x=>x.p*2+x.v,'b','50 × 80 cm'],
+['t-lavabo','banheiro','Toalha de lavabo',3,x=>x.b*2,'b',''],
+['piso-b','banheiro','Toalha de piso',1,x=>x.b*2,'b',''],
+['anti','banheiro','Tapete antiderrapante do box',2,x=>x.b,'',''],
+['lixo-b','banheiro','Lixeira de banheiro',1,x=>x.b,'a',''],
+['escova-v','banheiro','Escova sanitária',1,x=>x.b,'',''],
+['sabonet','banheiro','Porta-sabonete e porta-escova',2,x=>x.b,'a',''],
+['papel-p','banheiro','Porta-papel higiênico',2,x=>x.b,'',''],
+['rodinho','banheiro','Rodinho de box',2,x=>x.b,'',''],
+['cesto-b','banheiro','Cesto organizador',3,x=>x.b,'b',''],
+['cortina-s','sala','Cortina da sala',2,()=>1,'a','Meça a janela antes'],
+['almofada','sala','Almofada',3,()=>4,'b','45 × 45 cm'],
+['manta-s','sala','Manta de sofá',3,()=>1,'b',''],
+['tapete-s','sala','Tapete da sala',3,()=>1,'b',''],
+['capacho','sala','Capacho da entrada',2,()=>1,'',''],
+['tomada','sala','Extensão ou filtro de linha',1,()=>2,'',''],
+['lumin','sala','Luminária',3,()=>1,'a',''],
+['vaso','sala','Vaso ou planta',3,()=>2,'b',''],
+['quadro','sala','Quadro',3,()=>2,'',''],
+['panelas','cozinha','Jogo de panelas',1,()=>1,'a','4 ou 5 peças'],
+['pressao','cozinha','Panela de pressão',1,()=>1,'',x=>x.p>4?'6 litros ou mais':'4,5 litros'],
+['frigi','cozinha','Frigideira antiaderente',1,()=>2,'',''],
+['assador','cozinha','Assadeira',2,()=>2,'',''],
+['prato-r','cozinha','Prato raso',1,x=>Math.max(4,(x.p+x.v)*2),'a',''],
+['prato-f','cozinha','Prato fundo',1,x=>Math.max(4,x.p+x.v),'a',''],
+['prato-s','cozinha','Prato de sobremesa',2,x=>Math.max(4,x.p+x.v),'b',''],
+['tigela','cozinha','Tigela ou bowl',2,x=>x.p+x.v,'b',''],
+['copo','cozinha','Copo',1,x=>Math.max(6,(x.p+x.v)*2),'',''],
+['taca','cozinha','Taça',3,x=>Math.max(2,x.p+x.v),'',''],
+['xicara','cozinha','Xícara ou caneca',1,x=>Math.max(4,x.p+x.v),'b',''],
+['garfo','cozinha','Garfo de mesa',1,x=>Math.max(6,(x.p+x.v)*2),'',''],
+['faca','cozinha','Faca de mesa',1,x=>Math.max(6,(x.p+x.v)*2),'',''],
+['colher','cozinha','Colher de sopa',1,x=>Math.max(6,(x.p+x.v)*2),'',''],
+['colherzinha','cozinha','Colher de chá',2,x=>Math.max(6,(x.p+x.v)*2),'',''],
+['facas','cozinha','Jogo de facas de cozinha',1,()=>1,'',''],
+['tabua','cozinha','Tábua de corte',1,()=>2,'','Uma só para carne crua'],
+['utens','cozinha','Kit concha, escumadeira e espátula',1,()=>1,'b',''],
+['abridor','cozinha','Abridor de lata e saca-rolhas',1,()=>1,'',''],
+['ralador','cozinha','Ralador, peneira e escorredor',2,()=>1,'',''],
+['potes','cozinha','Pote com tampa',1,x=>Math.max(6,x.p*4),'',''],
+['mantim','cozinha','Porta-mantimentos (jogo)',2,()=>1,'a',''],
+['garrafa','cozinha','Garrafa térmica',2,()=>1,'b',''],
+['jarra','cozinha','Jarra',2,()=>1,'',''],
+['escorr','cozinha','Escorredor de louça',1,()=>1,'a',''],
+['pano-p','cozinha','Pano de prato',1,()=>8,'b',''],
+['luva','cozinha','Luva térmica e descanso de panela',1,()=>1,'b',''],
+['jogoam','cozinha','Jogo americano',2,x=>Math.max(4,x.p+x.v),'b',''],
+['toalha-m','cozinha','Toalha de mesa',3,()=>2,'a',''],
+['lixo-c','cozinha','Lixeira de cozinha',1,()=>1,'a',''],
+['liquid','cozinha','Liquidificador',2,()=>1,'a',''],
+['airf','cozinha','Fritadeira sem óleo',3,()=>1,'',x=>x.p>3?'5 litros ou mais':'4 litros'],
+['sandu','cozinha','Sanduicheira',3,()=>1,'',''],
+['vassoura','lavanderia','Vassoura e pá',1,()=>1,'a',''],
+['rodo','lavanderia','Rodo ou mop',1,()=>1,'a',''],
+['balde','lavanderia','Balde',1,()=>2,'b',''],
+['pano-c','lavanderia','Pano de chão',1,()=>5,'',''],
+['microf','lavanderia','Pano de microfibra',1,()=>5,'b',''],
+['varal','lavanderia','Varal',1,x=>x.p>4?2:1,'',''],
+['pregador','lavanderia','Pregador de roupa',1,x=>Math.max(24,x.p*12),'',''],
+['cesto-r','lavanderia','Cesto de roupa suja',1,x=>x.p>3?2:1,'a',''],
+['ferro','lavanderia','Ferro ou vaporizador',2,()=>1,'',''],
+['tabuap','lavanderia','Tábua de passar',3,()=>1,'b',''],
+['ferram','lavanderia','Kit de ferramentas',1,()=>1,'',''],
+['lampada','lavanderia','Lâmpada reserva',2,()=>3,'','Confira o soquete e a voltagem'],
+['socorro','lavanderia','Caixa de primeiros socorros',1,()=>1,'','']
+];
+const DEF={p:2,v:2,c:1,s:0,b:1,cama:'casal',data:'',orc:'',cores:{quarto:['#9caf88','#f3ead9'],banheiro:['#9cc7dd','#ffffff'],sala:['#c65b3c','#d9bf9c'],cozinha:['#f2b830','#c65b3c'],lavanderia:['#22395e','#9cc7dd']}};
+const G=[['p','Moradores',1,10],['v','Visitas de uma vez',0,10],['c','Camas de casal',0,5],['s','Camas de solteiro',0,8],['b','Banheiros',1,5]];
+
+const F=[['falta','Falta comprar'],['1','Antes de mudar'],['ok','Já tenho'],['gift','Presentes'],['all','Tudo']],P={1:'Antes de mudar',2:'No primeiro mês',3:'Pode esperar'};
+const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
+let cfg=structuredClone(DEF),its={},view='lista',cr='quarto',alvo=0,fil='falta',ab=['quarto'],eid=null,wz=null,db=null,ready=false,novo=false,mode='',tt;
+const ui=()=>({view,cr,alvo,fil,ab,wz:$('wz').open?wz:null,busca:$('busca').value,eid:$('dlg').open?eid:null,ed:$('dlg').open?ef():null});
+const num=s=>{s=String(s??'').replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return +s||0};
+const rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:n%1?2:0});
+const hex=h=>/^#[0-9a-f]{6}$/i.test(h)?h:'#ffffff',cn=h=>(C.find(c=>c[1]===h)||['Cor personalizada'])[0];
+const pal=r=>(cfg.cores?.[r]||DEF.cores[r]).map(hex);
+const base=l=>({id:l[0],room:l[1],nome:l[2],pri:l[3],auto:l[4](cfg),cor:l[5],obs:(typeof l[6]=='function'?l[6](cfg):l[6])||(l[7]?{casal:'138 × 188 cm',queen:'158 × 198 cm',king:'193 × 203 cm'}[cfg.cama]:'')});
+
+function all(){
+  const a=L.map(l=>{const b=base(l),o=its[b.id]||{};return{...b,...o,q:o.q||b.auto,auto:b.auto}});
+  for(const id in its)if(its[id].novo)a.push({auto:1,cor:'',...its[id],q:its[id].q||1,id});
+  return a.filter(i=>!i.del&&i.q>0).map(i=>{const t=i.ok?i.q:Math.min(+i.tem||0,i.q);return{...i,tem:t,ok:t>=i.q,pri:P[i.pri]?+i.pri:3,room:R[i.room]?i.room:'sala'}});
+}
+const corOf=i=>i.cor==='a'?pal(i.room)[0]:i.cor==='b'?pal(i.room)[1]:i.cor?hex(i.cor):'';
+const duo=(a,b)=>`<span class="duo"><i style="background:${a}"></i><i style="background:${b}"></i></span>`;
+const set=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el._h=h;el.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
+const steps=(ks,o,x)=>G.filter(g=>ks.includes(g[0])).map(g=>`<div class="st"><b>${g[1]}</b><div><button id="${x}m-${g[0]}" data-k="${g[0]}" data-n="-1" aria-label="Diminuir: ${g[1]}">−</button><output>${+o[g[0]]||0}</output><button id="${x}n-${g[0]}" data-k="${g[0]}" data-n="1" aria-label="Aumentar: ${g[1]}">+</button></div></div>`).join('');
+const passo=(e,o)=>{const b=e.target.closest('[data-n]');if(!b)return;const g=G.find(g=>g[0]===b.dataset.k),n=Math.min(g[3],Math.max(g[2],(+o[g[0]]||0)+ +b.dataset.n));return n===o[g[0]]?null:{[g[0]]:n}};
+const nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function render(){
+  const a=all(),ok=a.filter(i=>i.ok),ur=a.filter(i=>!i.ok&&i.pri===1&&!i.quem);
+  document.body.dataset.v=view;
+  for(const b of document.querySelectorAll('nav button'))b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  let dias='';
+  if(cfg.data){const [y,m,d]=cfg.data.split('-').map(Number),n=new Date(),k=Math.round((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);dias=k>1?` Faltam ${k} dias.`:k===1?' A mudança é amanhã.':k===0?' A mudança é hoje.':''}
+  if(ready){$('resumo').textContent=`${ok.length} de ${a.length} itens prontos`;$('pg').style.width=ok.length/(a.length||1)*100+'%';$('sub').textContent=(ur.length?`${ur.length} para comprar antes de mudar.`:'Tudo certo para mudar.')+dias+' Toque num cômodo para abrir a lista dele.'}
+  for(const g of document.querySelectorAll('#house g[data-r]')){const r=g.dataset.r,[x,y]=pal(r),t=a.filter(i=>i.room===r);g.style.setProperty('--a',x);g.style.setProperty('--b',y);g.classList.toggle('sel',r===cr);g.querySelector('.n').textContent=`${t.filter(i=>i.ok).length} de ${t.length}`}
+  $('crn').textContent=R[cr];const pc=pal(cr),at=pc[alvo];
+  [...$('alvo').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===alvo);b.firstChild.style.background=pc[i]});
+  set($('combo'),K.map((k,i)=>`<button id="c-${i}" data-i="${i}" aria-pressed="${k[1]===pc[0]&&k[2]===pc[1]}">${duo(k[1],k[2])}${k[0]}</button>`).join(''));
+  set($('sw'),C.map((c,i)=>`<button id="sw-${i}" data-c="${c[1]}" style="background:${c[1]}" title="${c[0]}" aria-label="${c[0]}" aria-pressed="${c[1]===at}"></button>`).join('')+`<label title="Outra cor"><input type="color" id="outra" aria-label="Outra cor" value="${at}"></label>`);
+  set($('gente'),steps(G.map(g=>g[0]),cfg,''));
+  for(const k of['cama','data','orc'])if(document.activeElement!==$(k))$(k).value=cfg[k]||(k==='cama'?'casal':'');
+  const buy=a.filter(i=>!i.quem),s=f=>buy.reduce((t,i)=>t+num(i.preco)*f(i),0),g1=s(i=>i.tem),g2=s(i=>i.q-i.tem),o=num(cfg.orc),sem=buy.filter(i=>!num(i.preco)).sort((x,y)=>x.ok-y.ok||x.pri-y.pri);
+  $('g1').textContent=rs(g1);$('g2').textContent=rs(g2);$('g3l').textContent=o&&g1+g2>o?'Passou do limite em':'Sobra';$('g3').textContent=o?rs(Math.abs(o-g1-g2)):'–';
+  const T=Math.max(o,g1+g2)||1;$('bar').children[0].style.width=g1/T*100+'%';$('bar').children[1].style.width=g2/T*100+'%';
+  $('g4').textContent=sem.length?`${sem.length} itens sem preço. O total só conta os que têm.`:'Todos os itens têm preço.';
+  set($('semp'),sem.slice(0,12).map(i=>`<button id="s-${esc(i.id)}" data-id="${esc(i.id)}">${esc(i.nome)}<span>Pôr preço</span></button>`).join(''));
+  const has=(i,f)=>f==='all'||(f==='ok'?i.ok:f==='gift'?!!i.quem:!i.ok&&(f==='falta'||i.pri===1));
+  set($('fil'),F.map(f=>`<button id="f-${f[0]}" data-f="${f[0]}" aria-pressed="${f[0]===fil}">${f[1]} (${a.filter(i=>has(i,f[0])).length})</button>`).join(''));
+  const q=nz($('busca').value.trim()),vis=a.filter(i=>q?nz(i.nome).includes(q):has(i,fil)).sort((x,y)=>x.pri-y.pri);
+  set($('lista'),Object.keys(R).map(r=>{const v=vis.filter(i=>i.room===r);if(!v.length)return'';const t=a.filter(i=>i.room===r),op=q||ab.includes(r);let last=0;
+    return`<section id="r-${r}"><button class="rh" id="h-${r}" data-r="${r}" aria-expanded="${!!op}">${duo(...pal(r))}<span>${R[r]}</span><span>${t.filter(i=>i.ok).length} de ${t.length}</span>${SETA}</button>`+(op?v.map(i=>{const c=corOf(i),id=esc(i.id),h=i.pri!==last?`<p class="ph">${P[last=i.pri]}</p>`:'';
+    return h+`<div class="it ${i.ok?'ok':''}"><input type="checkbox" id="k-${id}" data-id="${id}" ${i.ok?'checked':''} aria-label="Já tenho: ${esc(i.nome)}"><button class="nm" id="i-${id}" data-id="${id}"><b>${esc(i.nome)}</b><small>${c?`<span><i style="background:${c}"></i>${cn(c)}</span>`:''}${i.obs?`<span>${esc(i.obs)}</span>`:''}${i.quem?`<span>Presente de ${esc(i.quem)}</span>`:''}${num(i.preco)?`<span>${rs(num(i.preco)*i.q)}</span>`:''}</small></button>${i.q>1&&!i.ok?`<button class="mais" id="p-${id}" data-m="${id}" aria-label="Somar um: ${esc(i.nome)}, tenho ${i.tem} de ${i.q}">${i.tem} de ${+i.q}&nbsp; +</button>`:`<span style="padding:0 12px;font-weight:600">${+i.q>1?+i.q:''}</span>`}</div>`}).join(''):'')+'</section>'}).join('')||`<p style="padding:24px 0">${q?'Nenhum item com esse nome. Você pode adicionar abaixo.':fil==='gift'?'Nenhum presente ainda. Toque num item e escreva quem vai dar.':fil==='ok'?'Marque a bolinha de um item quando comprar.':'Tudo comprado por aqui.'}</p>`);
+}
+// salvar
+const busy={},next={};
+function put(path,val,undo){
+  if(mode==='local'){try{localStorage.setItem('enxoval',JSON.stringify({cfg,its}))}catch{}return}
+  next[path]=[val,undo];if(busy[path])return;busy[path]=1;
+  (async()=>{while(next[path]){const[v,u]=next[path];delete next[path];try{await db.doc(path).set(v)}catch(e){if(!next[path]){u?.();render();toast('Não consegui salvar. Confira a internet e tente de novo.')}}}busy[path]=0})();
+}
+function sc(p){if(!ready)return;const old=cfg;cfg={...cfg,...p};render();put('enxoval/config',structuredClone(cfg),()=>cfg=old)}
+function si(id,p){if(!ready)return;const old=its[id];const n={...old,...p};for(const k in n)if(n[k]===undefined)delete n[k];its={...its,[id]:n};render();put('itens/'+id,n,()=>{its={...its};old?its[id]=old:delete its[id]})}
+
+function toast(t,...b){const e=$('toast');e.textContent='';const s=document.createElement('span');s.textContent=t;e.append(s);for(const[n,f]of b){const x=document.createElement('button');x.textContent=n;x.onclick=()=>{e.hidden=true;f()};e.append(x)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,b.length?7000:2500)}
+function marca(id,n){const i=all().find(i=>i.id===id);if(!i)return;const o=its[id]||{},v={ok:o.ok,tem:o.tem},f=n>=i.q;si(id,{ok:f,tem:f||n<1?undefined:n});
+  if(f)toast('Pronto!',...(num(i.preco)||i.quem?[]:[['Pôr preço',()=>abre(id,null,1)]]),['Desfazer',()=>si(id,v)])}
+// abas e casinha
+const vai=v=>{view=v;$('toast').hidden=true;render();scrollTo(0,0)};
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)vai(b.dataset.v)};
+function comodo(r){cr=r;if(view==='lista'){if(!ab.includes(r))ab=[...ab,r];$('busca').value='';if(!all().some(i=>i.room===r&&!i.ok)||fil!=='falta')fil=all().some(i=>i.room===r&&!i.ok)?'falta':'all'}render();if(view==='lista')$('r-'+r)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+for(const g of document.querySelectorAll('#house g[data-r]')){const r=g.dataset.r,w=g.querySelector('.wall');[[R[r],17,''],['',33,'n']].forEach(([s,y,c])=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',+w.getAttribute('x')+7);t.setAttribute('y',+w.getAttribute('y')+y);t.setAttribute('class',c);t.textContent=s;g.append(t)});g.setAttribute('role','button');g.setAttribute('tabindex',0);g.setAttribute('aria-label',R[r]);g.onclick=()=>ready&&comodo(r);g.onkeydown=e=>{if(ready&&(e.key==='Enter'||e.key===' ')){e.preventDefault();comodo(r)}}}
+// cores
+const pinta=p=>sc({cores:{...DEF.cores,...cfg.cores,[cr]:p}}),pick=c=>{const p=pal(cr);p[alvo]=c;pinta(p)};
+$('combo').onclick=e=>{const b=e.target.closest('button');if(b)pinta(K[b.dataset.i].slice(1))};
+$('alvo').onclick=e=>{const b=e.target.closest('button');if(b){alvo=+b.dataset.t;render()}};
+$('sw').onclick=e=>{if(e.target.dataset.c)pick(e.target.dataset.c)};
+$('sw').onchange=e=>{if(e.target.id==='outra')pick(e.target.value)};
+const casaToda=p=>Object.fromEntries(Object.keys(R).map(r=>[r,p]));
+$('todos').onclick=()=>{const old=cfg.cores;sc({cores:casaToda(pal(cr))});toast('Casa toda pintada.',['Desfazer',()=>sc({cores:old})])};
+// casa, gastos e lista
+$('gente').onclick=e=>{const p=passo(e,cfg);if(p)sc(p)};
+for(const k of['cama','data','orc'])$(k).onchange=e=>sc({[k]:e.target.value});
+$('semp').onclick=e=>{const b=e.target.closest('button');if(b)abre(b.dataset.id,null,1)};
+$('fil').onclick=e=>{if(e.target.dataset.f){fil=e.target.dataset.f;$('busca').value='';render()}};$('busca').oninput=render;
+$('lista').onchange=e=>{const id=e.target.dataset.id;if(id)marca(id,e.target.checked?1e4:0)};
+$('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{id,m,r}=b.dataset;if(id)abre(id);else if(m)marca(m,all().find(i=>i.id===m).tem+1);else if(r){ab=ab.includes(r)?ab.filter(x=>x!==r):[...ab,r];render()}};
+// perguntas iniciais
+const W=[['Quem vai morar?',()=>steps(['p','v'],wz.d,'w')],['Como é a casa?',()=>steps(['c','s','b'],wz.d,'w')],['De que cores você gosta?',()=>`<div class="combo"><button id="wc-x" data-i="-1" aria-pressed="${wz.k==null}">${duo('#9caf88','#c65b3c')}Variadas</button>`+K.map((k,i)=>`<button id="wc-${i}" data-i="${i}" aria-pressed="${wz.k===i}">${duo(k[1],k[2])}${k[0]}</button>`).join('')+'</div>'],['Quando é a mudança?',()=>`<label for="w-data">Dia da mudança<input type="date" id="w-data" value="${esc(wz.d.data)}"></label><p class="small" style="margin-top:10px">Se ainda não sabe, deixe vazio. Dá para mudar tudo depois.</p>`]];
+function wr(){$('wp').textContent=`Pergunta ${wz.n+1} de ${W.length}`;$('wt').textContent=W[wz.n][0];set($('wb'),W[wz.n][1]());$('wv').textContent=wz.n?'Voltar':'Pular';$('wn').textContent=wz.n<W.length-1?'Continuar':'Ver minha lista'}
+function wopen(o){wz=o||{n:0,k:null,d:{p:cfg.p,v:cfg.v,c:cfg.c,s:cfg.s,b:cfg.b,data:cfg.data}};wr();if(!$('wz').open)$('wz').showModal()}
+$('wb').onclick=e=>{const p=passo(e,wz.d),b=e.target.closest('[data-i]');if(p)Object.assign(wz.d,p);if(b)wz.k=+b.dataset.i<0?null:+b.dataset.i;if(p||b)wr()};
+$('wb').oninput=e=>{if(e.target.id==='w-data')wz.d.data=e.target.value};
+$('wv').onclick=()=>{if(wz.n){wz.n--;wr()}else{$('wz').close();sc({})}};
+$('wn').onclick=()=>{if(wz.n<W.length-1){wz.n++;wr();$('wt').focus();return}const k=wz.k;$('wz').close();sc({...wz.d,...(k==null?{}:{cores:casaToda(K[k].slice(1))})});vai('lista')};
+$('refaz').onclick=()=>wopen();
+// editar
+$('e-room').innerHTML=Object.keys(R).map(r=>`<option value="${r}">${R[r]}</option>`).join('');
+const FL=['nome','q','tem','preco','room','pri','cor','quem','obs'],ef=()=>Object.fromEntries(FL.map(k=>[k,$('e-'+k).value.trim()]));
+function abre(id,v,foco){
+  if(!ready)return;eid=id;const i=all().find(i=>i.id===id)||{nome:$('busca').value.trim(),q:1,tem:0,room:cr,pri:1,cor:'a'};v=v||i;
+  $('e-cor').innerHTML='<option value="">Sem cor definida</option><option value="a">Principal do cômodo</option><option value="b">Destaque do cômodo</option>'+C.map(c=>`<option value="${c[1]}">${c[0]}</option>`).join('');
+  for(const k of FL)$('e-'+k).value=v[k]??'';
+  const lib=L.some(l=>l[0]===id);$('dt').textContent=id?'Editar item':'Novo item';$('e-del').hidden=!id;$('e-mais').open=!id;$('e-auto').hidden=!lib;$('e-auto').textContent=lib?`Sugestão para a sua casa: ${i.auto}.`:'';
+  $('dlg').showModal();if(foco)$('e-preco').focus();
+}
+$('novo').onclick=()=>abre(null);$('e-x').onclick=()=>$('dlg').close();
+$('ed').onsubmit=e=>{e.preventDefault();const v=ef(),l=L.find(l=>l[0]===eid),b=l&&base(l);if(!v.nome)return;
+  v.q=Math.min(999,Math.max(0,Math.round(+v.q||0)))||undefined;v.pri=+v.pri;
+  const q=v.q||b?.auto||1,t=Math.max(0,Math.round(+v.tem||0));v.ok=t>=q;v.tem=v.ok||!t?undefined:t;
+  if(b){if(v.q===b.auto)v.q=undefined;for(const k of['nome','room','pri','cor','obs'])if(v[k]===b[k])v[k]=undefined}
+  for(const k of['preco','quem'])if(!v[k])v[k]=undefined;
+  const id=eid||'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nv=!eid;
+  if(nv){$('busca').value='';if(!ab.includes(v.room))ab=[...ab,v.room]}
+  $('dlg').close();si(id,nv?{...v,novo:true}:v);toast(nv?'Item adicionado.':'Salvo.')};
+$('e-del').onclick=()=>{const id=eid;$('dlg').close();si(id,{del:true});toast('Item tirado da lista.',['Desfazer',()=>si(id,{del:undefined})])};
+// copiar
+async function copia(tit){
+  const l=all().filter(i=>!i.ok&&!i.quem);if(!l.length)return toast('Não tem nada para copiar.');
+  const t=tit+'\n'+Object.keys(R).map(r=>{const v=l.filter(i=>i.room===r);return v.length?`\n*${R[r]}*\n`+v.map(i=>{const c=corOf(i);return`- ${i.q-i.tem} ${i.nome}${c?` (${cn(c)==='Cor personalizada'?c:cn(c).toLowerCase()})`:''}${i.obs?`, ${i.obs}`:''}`}).join('\n')+'\n':''}).join('');
+  try{await navigator.clipboard.writeText(t);toast('Copiado. Agora é só colar na conversa.')}catch{$('ctx').value=t;$('cp').showModal();$('ctx').select()}
+}
+$('cpf').onclick=()=>copia('O que falta comprar');$('cpp').onclick=()=>copia('Lista de presentes da casa nova');$('cx').onclick=()=>$('cp').close();
+// carregar
+const lock=v=>{for(const e of document.querySelectorAll('[data-lock]'))e.inert=v};
+function start(d){
+  if(R[d?.cr]){({cr,alvo,fil}=d);if(['lista','cores','casa','gastos'].includes(d.view))view=d.view;if(!F.some(f=>f[0]===fil))fil='falta';ab=d.ab||ab;$('busca').value=d.busca||''}
+  lock(true);render();
+  const go=()=>{if(ready)return;ready=true;lock(false);render();if(d?.ed)abre(d.eid,d.ed);else if(d?.wz)wopen(d.wz);else if(novo&&!Object.keys(its).length)wopen()};
+  const local=()=>{mode='local';novo=true;try{const s=JSON.parse(localStorage.getItem('enxoval')||'null');if(s){novo=false;cfg={...DEF,...s.cfg};its=s.its||{}}}catch{}$('modo').textContent='Salvo só neste aparelho.';go()};
+  if(!window.claude?.use)return local();
+  const slow=setTimeout(()=>{if(!ready)$('resumo').textContent='Está demorando para abrir sua lista. Confira a internet.'},10000);
+  const err=()=>{clearTimeout(slow);if(!ready)$('resumo').textContent='Não consegui abrir sua lista. Recarregue a página.'};
+  window.claude.use('db').then(x=>{
+    if(!x){clearTimeout(slow);return local()}
+    db=x;let a=0,b=0;const chk=()=>{if(a&&b){clearTimeout(slow);go()}else if(ready)render()};
+    $('modo').textContent='Salvo na sua conta. Quem você convidar para editar usa esta mesma lista.';
+    db.doc('enxoval/config').onSnapshot(s=>{if(!s.metadata?.fromCache)novo=!s.exists;if(!busy['enxoval/config'])cfg={...DEF,...(s.exists?s.data():{})};if(!s.metadata?.fromCache)a=1;chk();if(ready)render()},err);
+    db.collection('itens').onSnapshot(s=>{const n={};for(const t of s.docs)n[t.id]=t.data();for(const k in its)if(busy['itens/'+k])n[k]=its[k];its=n;if(!s.metadata?.fromCache)b=1;chk();if(ready)render()},err);
+  }).catch(err);
+}
+const hot=window.claude?.hot;hot?.snapshot?.(ui);
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script></body></html>
