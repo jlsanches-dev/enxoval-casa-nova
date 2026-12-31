@@ -1,6 +1,6 @@
 # Enxoval da casa nova
 
-App de lista de enxoval para quem está se mudando. A pessoa responde a 4 perguntas e recebe a lista com as quantidades calculadas para a casa dela.
+App de lista de enxoval para quem está se mudando. A pessoa responde a 5 perguntas e recebe a lista com as quantidades calculadas para a casa dela.
 
 - Repositório: https://github.com/jlsanches-dev/enxoval-casa-nova (público)
 - Site: https://jlsanches-dev.github.io/enxoval-casa-nova/ (GitHub Pages, branch `main`, pasta raiz)
@@ -16,9 +16,14 @@ App de lista de enxoval para quem está se mudando. A pessoa responde a 4 pergun
 
 ## Como o código está organizado
 
-Tudo fica no `index.html`: HTML, CSS e JavaScript puros, sem framework, sem build e sem dependências. O único recurso externo são as fontes Figtree e Gabarito, do Google Fonts.
+O app fica no `index.html`: HTML, CSS e JavaScript puros, sem framework, sem build e sem dependências. Nada é carregado de fora: as fontes Figtree e Gabarito estão em `fontes/`, com as licenças.
 
-Quatro abas: Lista, Cores, Casa e Gastos.
+- `compartilhar.png`: imagem que aparece quando o link é enviado (1200 × 630).
+- `atualiza-csp.mjs`: **rodar `node atualiza-csp.mjs` depois de qualquer mudança no JavaScript.** A CSP só libera o script com o hash certo; sem isso o app não abre.
+
+Cinco abas: Lista, Comprar, Cores, Casa e Gastos.
+
+Visual: tema único claro, off-white (`--bg`) com faixas pastel (`--sun`, `--verde`, `--pessego`) e texto escuro (`--ink`). Cores antigas continuam em `C` para não perder o nome das que já foram salvas.
 
 Nomes principais no JavaScript:
 
@@ -27,28 +32,39 @@ Nomes principais no JavaScript:
 | `R` | Cômodos: quarto, banheiro, sala, cozinha, lavanderia |
 | `C`, `K` | Cores avulsas e combinações prontas |
 | `L` | Itens da lista: id, cômodo, nome, prioridade, quantidade, cor, dica |
+| `PN` | Ids do quadro Compre primeiro (primeira noite) |
+| `MD` | Medidas da casa e itens que usam cada uma |
+| `limpa()` | Valida tudo que vem do localStorage, de link ou de arquivo. **Campo novo salvo precisa entrar aqui, senão some ao recarregar** |
+| `M` | Ids que aparecem no filtro Móveis e eletros |
 | `DEF` | Configuração inicial |
 | `G` | Contadores da casa, com mínimo e máximo |
-| `W` | As 4 perguntas iniciais |
+| `D`, `Q`, `LO` | Aba Comprar: dicas, nome melhor para a busca e lojas |
+| `W` | As 5 perguntas iniciais |
 | `cfg`, `its` | Configuração da pessoa e o que ela mudou em cada item |
 | `render()` | Redesenha a tela a partir de `cfg` e `its` |
 | `sc()`, `si()` | Alteram a configuração e um item, e salvam |
 
 - Quantidades são funções de `p` (moradores), `v` (visitas), `c` (camas de casal), `s` (camas de solteiro) e `b` (banheiros).
+- A lista supõe que a pessoa começa do zero: móveis, eletros, enxoval e primeira compra.
 - Prioridade: 1 = antes de mudar, 2 = primeiro mês, 3 = pode esperar.
 - `its` guarda só o que difere do padrão. Itens criados pela pessoa têm `novo: true`; itens tirados têm `del: true`.
+- `pedir: true` no item = está na lista de presentes: sai de "Falta comprar" e da aba Comprar, mas ainda conta em Gastos. Com `quem` preenchido, o presente está confirmado e sai do pedido e dos gastos.
+- Os links das lojas são buscas, sem produto, preço ou comissão. A anotação da pessoa nunca vai para a busca.
 - Texto digitado pela pessoa passa por `esc()` antes de entrar em `innerHTML`; cores passam por `hex()`.
 
 ## Onde os dados ficam
 
 - No site: só no navegador da pessoa, em `localStorage`, chave `enxoval`, no formato `{cfg, its}`.
-- O mesmo arquivo também roda como artifact no claude.ai. Lá existe `window.claude` e os dados vão para o banco do artifact. Não remover esse trecho sem pedido.
+- O mesmo arquivo também roda como artifact no claude.ai. Lá existe `window.claude` e os dados vão para o banco do artifact. A CSP e as fontes locais são só da versão do GitHub. Não remover esse trecho sem pedido.
+- `t` em `cfg` e em cada item é a hora da última mudança; serve para juntar duas listas.
+- Enviar a lista: link com os dados compactados depois de `#l=` (não vai para o servidor). Não há sincronização automática.
 - As duas versões não compartilham dados.
 
 ## Testar antes de enviar
 
-1. Abrir com o armazenamento vazio: as 4 perguntas aparecem.
-2. Responder às 4 e conferir se a lista abre.
+1. Abrir com o armazenamento vazio: as 5 perguntas aparecem.
+2. Responder às 5 e conferir se a lista abre.
 3. Marcar um item e recarregar: ele continua marcado e as perguntas não voltam.
-4. Conferir as quatro abas, também em tela de celular (375 px).
-5. Conferir se o console não mostra erros.
+4. Conferir as cinco abas, também em tela de celular (375 px).
+5. Enviar a lista por link e juntar com outra.
+6. Conferir se o console não mostra erros.

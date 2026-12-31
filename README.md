@@ -1,6 +1,6 @@
 # Enxoval da casa nova
 
-App de lista de enxoval para quem está se mudando. A pessoa responde a quatro perguntas, escolhe as cores de cada cômodo e recebe a lista com as quantidades calculadas.
+App de lista de enxoval para quem está se mudando. A pessoa responde a cinco perguntas, escolhe as cores de cada cômodo e recebe a lista com as quantidades calculadas. Também dá para montar a lista de presentes, enviar tudo pelo WhatsApp e abrir a busca de cada item nas lojas.
 
 **Site no ar:** https://jlsanches-dev.github.io/enxoval-casa-nova/
 
@@ -8,4 +8,4 @@ App de lista de enxoval para quem está se mudando. A pessoa responde a quatro p
 
 Abra o link acima ou o arquivo `index.html` no navegador. Não precisa instalar nada.
 
-A lista fica salva só no navegador de quem usa (localStorage, chave `enxoval`).
+A lista fica salva só no navegador de quem usa (localStorage, chave `enxoval`). Dá para baixar uma cópia ou enviar a lista por link para outra pessoa, na aba Casa.

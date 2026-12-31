@@ -1,19 +1,35 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tv8bB4WqgoOUK25yIexpCGg1F8gPDR/9FgLzmJuN1NY='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Enxoval da casa nova</title>
-<meta name="claude:search" content="App de lista de enxoval para quem está se mudando. A pessoa responde quatro perguntas, escolhe as cores de cada cômodo numa casinha ilustrada e recebe a lista com quantidades calculadas, em abas Lista, Cores, Casa e Gastos. Dá para marcar o que comprou, anotar preço, presente e orçamento, e copiar a lista. Também: checklist de mudança, lista de casa nova, housewarming checklist.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<meta name="description" content="Responda a poucas perguntas e receba a lista do enxoval com as quantidades certas para a sua casa.">
+<link rel="canonical" href="https://jlsanches-dev.github.io/enxoval-casa-nova/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Enxoval da casa nova">
+<meta property="og:description" content="Responda a poucas perguntas e receba a lista do enxoval com as quantidades certas para a sua casa.">
+<meta property="og:url" content="https://jlsanches-dev.github.io/enxoval-casa-nova/">
+<meta property="og:image" content="https://jlsanches-dev.github.io/enxoval-casa-nova/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Casinha ilustrada em tons pastel com os cômodos da casa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fdfaf3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 14h22v15H5z' fill='%23f6c9ae'/%3E%3Cpath d='M1 16 16 3l15 13z' fill='%23ad4560'/%3E%3Cpath d='M13 20h6v9h-6z' fill='%2345415a'/%3E%3C/svg%3E">
+<meta name="claude:search" content="App de lista de enxoval para quem está se mudando. A pessoa responde a cinco perguntas, escolhe as cores de cada cômodo numa casinha ilustrada e recebe a lista com quantidades calculadas, em abas Lista, Comprar, Cores, Casa e Gastos. Dá para marcar o que comprou, anotar preço, presente e orçamento, e copiar a lista. Também: checklist de mudança, lista de casa nova, housewarming checklist.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#22101e);--ink:light-dark(#361230,#fbeaf3);--soft:light-dark(#765a70,#c9a9bf);--line:light-dark(#e8dbe4,#4a2c43);--sun:light-dark(#ffd257,#4a1c40);--pop:light-dark(#d5321f,#ff8a75);--on:light-dark(#fff,#22101e);--field:light-dark(#fff,#331a2d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Figtree;font-weight:400 700;font-display:swap;src:url(fontes/figtree.woff2) format("woff2")}
+@font-face{font-family:Gabarito;font-weight:600 700;font-display:swap;src:url(fontes/gabarito.woff2) format("woff2")}
+:root{color-scheme:light;--bg:#fdfaf3;--ink:#45415a;--soft:#6a667c;--line:#e8e0d3;--sun:#dcebf3;--verde:#e4efdf;--pessego:#fbe6da;--pop:#ad4560;--field:#fff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;line-height:1.1;margin:0}
 h1{font-size:clamp(32px,6vw,50px)}h2{font-size:28px}h3{font-size:21px}p{margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:12px}
-input:not([type=checkbox],[type=color]),select{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);padding:8px 12px}
+input:not([type=checkbox],[type=color]),select{width:100%;min-height:46px;border:1.5px solid #8f8a9c;border-radius:12px;background:var(--field);padding:8px 12px}
 :focus-visible{outline:3px solid var(--pop);outline-offset:2px}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 .big{background:var(--ink);color:var(--bg);font-weight:600;padding:10px 18px}
@@ -24,16 +40,17 @@ input:not([type=checkbox],[type=color]),select{width:100%;min-height:46px;border
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-nav{position:fixed;inset:auto 0 0;z-index:4;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;inset:auto 0 0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{display:grid;justify-items:center;gap:2px;font-size:14px;font-weight:600;padding:6px 2px;color:var(--soft)}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current=page]{background:var(--sun);color:var(--ink)}
 body{padding-bottom:84px}.v{display:none}
-body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body[data-v=gastos] .gastos{display:block}
+body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body[data-v=gastos] .gastos,body[data-v=comprar] .comprar{display:block}
 @media(min-width:860px){nav{position:sticky;inset:0 0 auto;border:0;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:8px}nav button{display:flex;align-items:center;gap:8px;padding:6px 20px;font-size:16px}body{padding:0}}
 </style>
 <nav data-lock aria-label="Partes do app">
 <button data-v="lista"><svg viewBox="0 0 24 24"><path d="m3 6 1.500 1.500L7 5M3 12l1.500 1.500L7 11M3 18l1.500 1.500L7 17M11 6h10M11 12h10M11 18h10"/></svg>Lista</button>
+<button data-v="comprar"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg>Comprar</button>
 <button data-v="cores"><svg viewBox="0 0 24 24"><path d="M4 4h13v6H4zM17 7h3v6h-8v3M10.500 16h3v5h-3z"/></svg>Cores</button>
 <button data-v="casa"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.500V21h14V9.500M10 21v-6h4v6"/></svg>Casa</button>
 <button data-v="gastos"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM3 7l13-4v4M16 13.500h1"/></svg>Gastos</button></nav>
@@ -43,16 +60,16 @@ body[data-v=lista] .lista,body[data-v=cores] .cores,body[data-v=casa] .casa,body
 #top .in{display:grid;gap:18px}
 #house{display:block;width:100%;height:auto;max-width:560px;margin:auto}
 #house g[data-r]{cursor:pointer}
-#house text{font:600 13px Figtree,sans-serif;fill:#361230}#house .n{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
-#house .wall{stroke:#361230;stroke-width:2;transition:fill .3s}
-[data-v=cores] #house .sel .wall{stroke:#d5321f;stroke-width:4}[data-v=cores] #house .n{display:none}
-.a{fill:var(--a);transition:fill .3s}.b{fill:var(--b);transition:fill .3s}.w{fill:#fff}.d{fill:#361230}.m{fill:#c9b3a0}
-.wl{fill:color-mix(in srgb,var(--a) 20%,#fff)}
+#house text{font:600 13px Figtree,sans-serif;fill:#45415a}#house .n{font-size:12px;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#house .wall{stroke:#a9a3b8;stroke-width:1.5;transition:fill .3s}
+[data-v=cores] #house .sel .wall{stroke:#ad4560;stroke-width:4}[data-v=cores] #house .n{display:none}
+.a{fill:var(--a);transition:fill .3s}.b{fill:var(--b);transition:fill .3s}.w{fill:#fff}.d{fill:#6d6884}.m{fill:#d8c3ac}
+.wl{fill:color-mix(in srgb,var(--a) 26%,#fffdf8)}
 .prog{height:16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 18%,transparent);overflow:hidden;margin:12px 0 8px}.prog i{display:block;height:100%;background:var(--pop);transition:width .3s}
 #resumo{font:700 24px/1.2 Gabarito,sans-serif;margin-top:10px}
 #cores>*+*{margin-top:14px}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
-.sw button,.sw label{height:44px;border-radius:12px;border:2px solid #36123055;position:relative}
+.sw button,.sw label{height:44px;border-radius:12px;border:2px solid #45415a55;position:relative}
 .sw [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
 .sw label{display:grid;place-items:center;background:conic-gradient(#e44,#fc3,#4b6,#38d,#a4c,#e44);overflow:hidden}
 .sw input{opacity:0;position:absolute;inset:0;width:100%;height:100%}
@@ -63,32 +80,32 @@ dialog .combo button{border:1.5px solid var(--line)}.combo [aria-pressed=true]{o
 #alvo{display:grid;grid-template-columns:1fr 1fr}#alvo button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:6px 8px}#alvo i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0005}
 @media(min-width:860px){#top .in{grid-template-columns:1.1fr 1fr;align-items:center;gap:20px 48px}#house{grid-row:1;grid-column:1}#top .v,#top header{grid-column:2}[data-v=cores] #top header{display:none}}
 @media(max-width:859px){[data-v=cores] #top header{display:none}[data-v=cores] #house{max-width:330px}}
-[data-v=casa] #top,[data-v=gastos] #top{display:none}
+[data-v=casa] #top,[data-v=comprar] #top,[data-v=gastos] #top{display:none}
 </style>
 <section class="band" id="top"><div class="in">
 <header><h1>Enxoval da casa nova</h1><p id="resumo" aria-live="polite">Abrindo sua lista…</p><div class="prog"><i id="pg" style="width:0"></i></div><p id="sub"></p></header>
 <svg id="house" viewBox="0 0 360 304" role="group" aria-label="Casa com os cômodos nas cores escolhidas">
-<rect x="262" y="8" width="26" height="46" fill="#d5321f"/><path d="M8 62 180 4 352 62Z" fill="#361230"/><circle cx="180" cy="38" r="11" fill="#ffd257"/>
-<rect x="18" y="60" width="324" height="226" fill="#361230"/>
+<rect x="262" y="8" width="26" height="46" fill="#d99a97"/><path d="M8 62 180 4 352 62Z" fill="#eab5ae"/><circle cx="180" cy="38" r="11" fill="#fdf3cf"/>
+<rect x="18" y="60" width="324" height="226" fill="#fffdf8"/>
 <g data-r="quarto"><rect class="wall wl" x="22" y="64" width="190" height="108"/>
 <rect class="b" x="148" y="74" width="44" height="42" rx="3"/><rect class="w" x="153" y="79" width="34" height="32"/>
 <rect class="m" x="34" y="104" width="10" height="66" rx="3"/><rect class="m" x="36" y="154" width="122" height="12"/><rect class="w" x="42" y="136" width="116" height="20" rx="5"/><rect class="b" x="46" y="122" width="32" height="17" rx="6"/><path class="a" d="M78 134q40-9 74-2 9 2 9 12v18H78Z"/><path class="b" d="M124 131q16-1 28 1 9 2 9 12v18h-37Z"/>
 <rect class="m" x="172" y="142" width="26" height="28"/><path class="a" d="M176 130h18l-4-14h-10Z"/><rect class="d" x="184" y="130" width="2" height="12"/></g>
 <g data-r="banheiro"><rect class="wall wl" x="216" y="64" width="122" height="108"/>
-<rect class="w" x="228" y="140" width="66" height="24" rx="11"/><path d="M294 90v-6h-10" fill="none" stroke="#361230" stroke-width="2"/><rect class="d" x="293" y="86" width="2" height="54"/>
+<rect class="w" x="228" y="140" width="66" height="24" rx="11"/><path d="M294 90v-6h-10" fill="none" stroke="#45415a" stroke-width="2"/><rect class="d" x="293" y="86" width="2" height="54"/>
 <rect class="d" x="232" y="104" width="46" height="3"/><rect class="a" x="235" y="105" width="19" height="32"/><rect class="b" x="257" y="105" width="17" height="24"/>
-<rect class="w" x="306" y="134" width="24" height="8" rx="3"/><rect class="w" x="314" y="142" width="8" height="28"/><circle cx="318" cy="110" r="12" fill="#fff" stroke="#361230" stroke-width="2"/><rect class="b" x="232" y="166" width="58" height="5" rx="2"/></g>
+<rect class="w" x="306" y="134" width="24" height="8" rx="3"/><rect class="w" x="314" y="142" width="8" height="28"/><circle cx="318" cy="110" r="12" fill="#fff" stroke="#45415a" stroke-width="2"/><rect class="b" x="232" y="166" width="58" height="5" rx="2"/></g>
 <g data-r="sala"><rect class="wall wl" x="22" y="176" width="112" height="108"/>
-<rect class="b" x="34" y="202" width="24" height="18"/><rect class="b" x="64" y="198" width="16" height="22"/>
-<rect class="a" x="32" y="232" width="78" height="28" rx="8"/><rect class="a" x="27" y="246" width="88" height="26" rx="7"/><rect class="b" x="38" y="236" width="20" height="18" rx="4"/><rect class="w" x="84" y="236" width="20" height="18" rx="4"/><rect class="b" x="30" y="277" width="92" height="5" rx="2"/><path d="M124 274v-44" stroke="#361230" stroke-width="2"/><path class="b" d="M117 230h14l-4-13h-6Z"/></g>
+<rect class="b" x="34" y="212" width="24" height="16"/><rect class="b" x="64" y="212" width="16" height="16"/>
+<rect class="a" x="32" y="232" width="78" height="28" rx="8"/><rect class="a" x="27" y="246" width="88" height="26" rx="7"/><rect class="b" x="38" y="236" width="20" height="18" rx="4"/><rect class="w" x="84" y="236" width="20" height="18" rx="4"/><rect class="b" x="30" y="277" width="92" height="5" rx="2"/><path d="M124 274v-44" stroke="#45415a" stroke-width="2"/><path class="b" d="M117 230h14l-4-13h-6Z"/></g>
 <g data-r="cozinha"><rect class="wall wl" x="138" y="176" width="118" height="108"/>
-<rect class="a" x="148" y="200" width="38" height="22"/><rect class="a" x="189" y="200" width="24" height="22"/><path d="M167 200v22" stroke="#fff" stroke-width="1.5"/>
-<rect class="w" x="144" y="242" width="80" height="6"/><rect class="a" x="146" y="248" width="42" height="34"/><rect class="d" x="190" y="248" width="32" height="34"/><rect x="195" y="258" width="22" height="16" fill="#ffd257"/><rect class="b" x="194" y="229" width="24" height="13" rx="2"/><rect class="d" x="190" y="232" width="32" height="2"/>
-<rect class="w" x="228" y="212" width="24" height="70" rx="3"/><path d="M228 236h24M232 220v9M232 243v14" stroke="#361230" stroke-width="1.5"/><circle class="b" cx="158" cy="236" r="6"/></g>
+<rect class="a" x="148" y="211" width="38" height="15"/><rect class="a" x="189" y="211" width="24" height="15"/><path d="M167 211v15" stroke="#fff" stroke-width="1.5"/>
+<rect class="w" x="144" y="242" width="80" height="6"/><rect class="a" x="146" y="248" width="42" height="34"/><rect class="d" x="190" y="248" width="32" height="34"/><rect x="195" y="258" width="22" height="16" fill="#fbe3a0"/><rect class="b" x="194" y="229" width="24" height="13" rx="2"/><rect class="d" x="190" y="232" width="32" height="2"/>
+<rect class="w" x="228" y="212" width="24" height="70" rx="3"/><path d="M228 236h24M232 220v9M232 243v14" stroke="#45415a" stroke-width="1.5"/><circle class="b" cx="158" cy="237" r="5"/></g>
 <g data-r="lavanderia"><rect class="wall wl" x="260" y="176" width="78" height="108"/>
 <rect class="w" x="268" y="240" width="38" height="42" rx="3"/><circle class="a" cx="287" cy="264" r="12"/><circle cx="287" cy="264" r="7" fill="#fff"/><circle class="b" cx="274" cy="246" r="2.5"/>
-<path d="M264 208h70" stroke="#361230"/><rect class="a" x="270" y="208" width="18" height="22"/><rect class="b" x="294" y="208" width="14" height="17"/><path class="b" d="M313 262h20l-3 20h-14Z"/><path d="M328 262v-40" stroke="#361230" stroke-width="2"/></g>
-<rect x="0" y="286" width="360" height="6" fill="#361230"/>
+<path d="M264 213h70" stroke="#45415a"/><rect class="a" x="270" y="213" width="18" height="20"/><rect class="b" x="294" y="213" width="14" height="16"/><path class="b" d="M313 262h20l-3 20h-14Z"/><path d="M328 262v-40" stroke="#45415a" stroke-width="2"/></g>
+<rect x="0" y="286" width="360" height="6" rx="3" fill="#b9d3b0"/>
 </svg>
 <div id="cores" class="v cores" data-lock><h2>Cores: <span id="crn">Quarto</span></h2>
 <p>Toque num cômodo da casinha para pintar.</p>
@@ -96,10 +113,11 @@ dialog .combo button{border:1.5px solid var(--line)}.combo [aria-pressed=true]{o
 <p style="font-weight:600">Ou escolha cor por cor</p>
 <div id="alvo" class="chips" role="group" aria-label="Qual cor mudar"><button data-t="0"><i></i>Principal</button><button data-t="1"><i></i>Destaque</button></div>
 <div class="sw" id="sw"></div>
-<button class="big" id="todos" style="width:100%">Usar na casa toda</button></div>
+<button class="big" id="todos" style="width:100%">Usar na casa toda</button><button class="line" id="pastel" style="width:100%">Usar as cores pastel do app</button></div>
 </div></section>
 
 <style>
+#prim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--pessego);border-radius:16px;padding:18px;margin-bottom:18px}#prim[hidden]{display:none}#prim>div{flex:1 1 240px}#prim h2{font-size:23px}
 #ferr{display:grid;gap:12px}#fil{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:2px max(5vw,16px) 6px}#fil button{flex:none}
 #lista{display:grid;gap:4px;margin-top:8px}
 #lista section{scroll-margin-top:70px}
@@ -110,46 +128,68 @@ dialog .combo button{border:1.5px solid var(--line)}.combo [aria-pressed=true]{o
 .it{display:grid;grid-template-columns:48px 1fr auto;align-items:center;border-bottom:1px solid var(--line)}
 .it input{appearance:none;width:30px;height:30px;margin:9px 9px 9px 0;border:2px solid var(--soft);border-radius:50%;background:var(--field);cursor:pointer}
 .it input:checked{background:var(--pop) center/18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4'%3E%3Cpath d='m4 12 6 6L20 6'/%3E%3C/svg%3E");border-color:var(--pop)}
+.nm,.ct,#prl label,#semp button,#toast{overflow-wrap:anywhere}
 .nm{text-align:left;padding:11px 4px;line-height:1.35;border-radius:6px;min-height:54px}.it b{font-weight:600}
 .it small{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:14px;color:var(--soft)}.it small i{display:inline-block;width:13px;height:13px;border-radius:4px;border:1px solid #0004;vertical-align:-2px;margin-right:4px}
 .mais{border:1.5px solid var(--line);font-weight:600;padding:4px 12px;white-space:nowrap}.ok b{text-decoration:line-through;color:var(--soft)}
 #acoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:28px}
 </style>
 <section class="band v lista" data-lock style="padding-top:18px"><div class="in">
+<div id="prim" hidden><div><h2>Compre primeiro</h2><p id="primt" style="margin-top:4px"></p></div><button class="big" id="primv">Ver estes itens</button></div>
 <div id="ferr"><div class="chips" id="fil" role="group" aria-label="Mostrar"></div><input id="busca" type="search" placeholder="Buscar item" aria-label="Buscar item"></div>
 <div id="lista"></div>
-<div id="acoes"><button class="big" id="novo">Adicionar item</button><button class="line" id="cpf">Copiar o que falta comprar</button><button class="line" id="cpp">Copiar lista de presentes</button></div>
+<div id="acoes"><button class="big" id="novo">Adicionar item</button><button class="big" id="cpp">Montar lista de presentes</button><button class="line" id="zpf">Enviar compras pelo WhatsApp</button><button class="line" id="cpf">Copiar compras</button></div>
 </div></section>
+
+<style>
+#cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+#csala{margin-top:16px}#csala button{display:flex;align-items:center;gap:8px}
+.ct{display:flex;flex-direction:column;gap:8px;background:var(--field);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.ct h3{font-size:19px}.ct .duo i:only-child{width:34px;border-radius:7px;border:1px solid #0002}
+.ct .cab{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.lojas{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.lojas a{display:grid;place-items:center;min-height:44px;padding:6px 12px;border-radius:12px;background:var(--sun);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.lojas a:hover{text-decoration:underline}
+.ct button{align-self:start;font-weight:600;font-size:15px;color:var(--pop);padding:0}
+</style>
+<div class="v comprar" data-lock><section class="band" style="background:var(--pessego)"><div class="in"><h2>Sugestões para comprar</h2><p style="margin-top:6px">O que ainda falta, com uma dica do que conferir. Os links abrem a busca da loja com a cor da sua lista e o tamanho da cama de casal.</p></div></section>
+<section class="band" style="padding-top:8px"><div class="in"><div class="chips" id="csala" role="group" aria-label="Cômodo"></div><div id="cartoes"></div><button class="line" id="vermais" style="margin-top:16px"></button><p class="small" style="margin-top:20px">Os preços e os produtos são de cada loja. Este app não ganha comissão.</p></div></section></div>
 
 <style>
 .gente{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:12px}
 .st{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
-.st b{font-weight:600}.st div{display:flex;align-items:center;gap:4px;flex:none}
+.st b{font-weight:600}.st small{display:block;font-weight:400;font-size:14px;line-height:1.35;color:var(--soft)}.st div{display:flex;align-items:center;gap:4px;flex:none}
 .st button{width:46px;border:1.5px solid var(--ink);font-size:22px;line-height:1}.st output{font:700 28px/1 Gabarito,sans-serif;min-width:44px;text-align:center}
+#med{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px}#med fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:12px 0}#med legend{font-weight:600;padding:0;float:left;width:100%;margin-bottom:6px}#med div{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#med label{font-size:14px;font-weight:400;color:var(--soft)}#med input{color:var(--ink);font-size:16px}
 .campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 24px}
 label{display:block;font-weight:600}label :is(input,select){margin-top:6px;font-weight:400}
 </style>
-<div class="v casa" data-lock><section class="band" style="background:var(--sun)"><div class="in"><h2>Sua casa</h2><p style="margin-top:6px">Mude aqui e as quantidades da lista se ajustam sozinhas.</p><div class="gente" id="gente"></div></div></section>
+<div class="v casa" data-lock><section class="band" style="background:var(--verde)"><div class="in"><h2>Sua casa</h2><p style="margin-top:6px">Mude aqui e as quantidades da lista se ajustam sozinhas.</p><div class="gente" id="gente"></div></div></section>
 <section class="band"><div class="in"><div class="campos"><label for="cama">Tamanho da cama de casal<select id="cama"><option value="casal">Casal (138 × 188 cm)</option><option value="queen">Queen (158 × 198 cm)</option><option value="king">King (193 × 203 cm)</option></select></label>
 <label for="data">Dia da mudança<input type="date" id="data"></label></div>
-<button class="line" id="refaz" style="margin-top:22px">Responder às perguntas de novo</button><p class="small" id="modo" style="margin-top:16px"></p></div></section></div>
+<h3 style="margin-top:30px">Medidas da casa</h3><p class="small" style="margin:6px 0 4px">Em centímetros. Elas aparecem na aba Comprar, junto do item.</p><div id="med"></div>
+<button class="line" id="refaz" style="margin-top:22px">Responder às perguntas de novo</button><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px"><button class="line" id="indica">Indicar o app no WhatsApp</button><button class="line" id="apaga" hidden>Apagar meus dados</button></div><div id="troca" hidden><h3 style="margin-top:30px">Usar em duas pessoas ou em outro aparelho</h3><p class="small" style="margin:6px 0 12px;max-width:65ch">Envie sua lista por um link. Quem abrir pode juntar com a dela, e vale a mudança mais recente de cada item. Não é automático: depois de mudar algo, envie de novo. Quem tiver o link vê tudo: preços, anotações, nomes de quem vai dar presentes, dia da mudança e medidas. Depois de enviado, não dá para cancelar o link.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><button class="big" id="tz">Enviar minha lista</button><button class="line" id="tl">Copiar link</button><button class="line" id="tb">Baixar cópia</button><button class="line" id="ta">Abrir cópia</button></div><input type="file" id="tf" accept=".json,application/json" hidden aria-label="Arquivo da cópia"></div>
+<h3 style="margin-top:28px">Privacidade</h3><p class="small" id="modo" style="margin-top:6px;max-width:65ch"></p></div></section></div>
 
 <style>
 #nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:18px}#nums strong{display:block;font:700 30px/1.1 Gabarito,sans-serif}
-#bar{height:16px;border-radius:9px;background:color-mix(in srgb,var(--bg) 25%,transparent);overflow:hidden;display:flex;margin-top:18px}
-#bar i{background:light-dark(#ffd257,#b8860b)}#bar i+i{background:light-dark(#ff8a75,#d5321f)}
+#bar{height:16px;border-radius:9px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden;display:flex;margin-top:18px}
+#bar i{background:#7fae8b}#bar i+i{background:#e39a86}
+.oc{display:grid;grid-template-columns:1fr 130px;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.oc label{font-size:17px}.oc small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.oc .bb{grid-column:1/-1;height:10px;border-radius:6px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.oc .bb i{display:block;height:100%;background:#5f8f6c}.oc.pass .bb i{background:var(--pop)}.oc.pass small{color:var(--pop);font-weight:600}
 #semp button{width:100%;display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;font-weight:600}#semp span{color:var(--pop);flex:none}
 </style>
-<div class="v gastos" data-lock><section class="band" style="background:var(--ink);color:var(--bg)"><div class="in"><h2>Gastos</h2><div id="nums"><div>Já gastou<strong id="g1"></strong></div><div>Falta gastar<strong id="g2"></strong></div><div><span id="g3l">Sobra</span><strong id="g3"></strong></div></div><div id="bar"><i></i><i></i></div></div></section>
+<div class="v gastos" data-lock><section class="band" style="background:var(--pessego)"><div class="in"><h2>Gastos</h2><div id="nums"><div>Já gastou<strong id="g1"></strong></div><div>Falta gastar<strong id="g2"></strong></div><div><span id="g3l">Sobra</span><strong id="g3"></strong></div></div><div id="bar"><i></i><i></i></div></div></section>
 <section class="band"><div class="in"><label for="orc">Quanto dá para gastar (R$)<input id="orc" inputmode="decimal" placeholder="Ex.: 3000"></label>
+<h3 style="margin-top:30px">Por cômodo</h3><p class="small" id="orct" style="margin:6px 0 4px"></p><div id="orcs"></div>
 <h3 style="margin-top:30px">Anote os preços</h3><p class="small" id="g4" style="margin:6px 0 8px"></p><div id="semp"></div></div></section></div>
 
 <style>
 dialog{border:0;border-radius:20px;padding:22px;width:min(460px,calc(100vw - 24px));max-height:90dvh;overflow:auto;background:var(--bg);color:var(--ink)}
-dialog h2{outline:0}dialog::backdrop{background:#22101ecc}dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+dialog h2{outline:0}dialog::backdrop{background:#45415a99}dialog form{display:grid;gap:14px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
 summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}details>*+*{margin-top:12px}
+#prl h3{margin:18px 0 4px}#prl label{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:500;border-bottom:1px solid var(--line);cursor:pointer}#prl input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--pop)}
+.prb{position:sticky;bottom:-22px;display:flex;flex-wrap:wrap;gap:8px;background:var(--bg);margin:14px -22px -22px;padding:14px 22px;border-top:1px solid var(--line)}.prb .big{flex:1 1 100%}
 .pe{display:flex;gap:10px;margin-top:20px}.pe .big{flex:1}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 16px;display:flex;align-items:center;min-height:50px;z-index:5;font-size:15px;line-height:1.3}#toast[hidden]{display:none}#toast button{font-weight:600;text-decoration:underline;padding:0 10px}@media(min-width:860px){#toast{bottom:20px}}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 16px;display:flex;align-items:center;min-height:50px;z-index:5;font-size:15px;line-height:1.3}dialog #toast{bottom:auto;top:32px;background:var(--pop);color:#fff}#toast[hidden]{display:none}#toast button{font-weight:600;text-decoration:underline;padding:0 10px}@media(min-width:860px){#toast{bottom:20px}}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><form id="ed"><h2 id="dt" tabindex="-1" autofocus>Editar item</h2>
 <label for="e-nome">Nome<input id="e-nome" required maxlength="80"></label>
@@ -163,6 +203,9 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}details>*+
 <label for="e-obs">Anotação<input id="e-obs" maxlength="160" placeholder="Loja, modelo, medida"></label></details>
 <div class="pe" style="margin:0"><button type="button" class="line" id="e-x">Cancelar</button><button class="big">Salvar</button></div><button type="button" id="e-del" style="color:var(--pop);font-weight:600">Tirar da lista</button></form></dialog>
 <dialog id="wz" aria-labelledby="wt"><p class="small" id="wp"></p><h2 id="wt" tabindex="-1" autofocus style="margin:4px 0 8px"></h2><div id="wb"></div><div class="pe"><button class="line" id="wv"></button><button class="big" id="wn"></button></div></dialog>
+<dialog id="pr" aria-labelledby="prt"><h2 id="prt" tabindex="-1" autofocus>Lista de presentes</h2><p style="margin-top:6px">Marque o que você quer ganhar. Só os marcados vão na mensagem, com quantidade, cor e anotação. Eles saem das compras.</p><p class="small" style="margin-top:6px">Quem recebe não vê o que os outros escolheram. Quando alguém confirmar, toque no item na lista e escreva o nome, para não ganhar repetido.</p><div id="prl"></div><div class="prb"><button class="big" id="zpp">Enviar pelo WhatsApp</button><button class="line" id="cpg">Copiar</button><button class="line" id="prx">Fechar</button></div></dialog>
+<dialog id="jt" aria-labelledby="jtt"><h2 id="jtt" tabindex="-1" autofocus>Chegou uma lista</h2><p id="jtx" style="margin-top:8px"></p><p id="jta" class="small" style="margin-top:8px"></p><div style="display:grid;gap:10px;margin-top:20px"><button class="big" id="jj">Juntar com a minha</button><button class="line" id="jr">Trocar pela que chegou</button><button class="line" id="jb">Baixar cópia da minha antes</button><button class="line" id="jn">Cancelar</button></div></dialog>
+<dialog id="ap" aria-labelledby="apt"><h2 id="apt" tabindex="-1" autofocus>Apagar tudo?</h2><p style="margin-top:8px">Sua lista, preços, presentes e cores somem deste navegador. Não dá para desfazer.</p><div class="pe"><button class="line" id="apn">Cancelar</button><button class="big" id="aps">Apagar tudo</button></div></dialog>
 <dialog id="cp" aria-labelledby="ct"><h2 id="ct">Copie o texto</h2><textarea id="ctx" readonly rows="12" style="width:100%;font:inherit;margin:12px 0;background:var(--field);color:inherit"></textarea><button class="big" id="cx">Fechar</button></dialog>
 <div id="toast" role="status" hidden></div>
 
@@ -170,10 +213,59 @@ summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}details>*+
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const R={quarto:'Quarto',banheiro:'Banheiro',sala:'Sala',cozinha:'Cozinha',lavanderia:'Lavanderia'};
-const C=[['Branco','#ffffff'],['Off-white','#f3ead9'],['Bege','#d9bf9c'],['Caramelo','#b8743a'],['Marrom','#6b4330'],['Terracota','#c65b3c'],['Vermelho','#c62828'],['Rosa','#eba0b2'],['Amarelo','#f2b830'],['Verde sálvia','#9caf88'],['Verde escuro','#2f5d46'],['Azul claro','#9cc7dd'],['Azul-marinho','#22395e'],['Lilás','#b49ad0'],['Cinza','#9a9a9a'],['Preto','#222222']];
-const K=[['Aconchego','#d9bf9c','#c65b3c'],['Natural','#9caf88','#f3ead9'],['Praia','#9cc7dd','#d9bf9c'],['Preto e branco','#222222','#ffffff'],['Clássica','#22395e','#f3ead9'],['Romântica','#eba0b2','#ffffff'],['Alegre','#f2b830','#22395e'],['Moderna','#9a9a9a','#f2b830']];
+const C=[['Branco','#ffffff'],['Off-white','#f3ead9'],['Verde pastel','#bfd8bd'],['Azul pastel','#b7d3e6'],['Rosa pastel','#f2c6cf'],['Amarelo pastel','#f7e3a1'],['Pêssego','#f6c9ae'],['Lilás pastel','#d3c5e5'],['Bege','#d9bf9c'],['Caramelo','#b8743a'],['Marrom','#6b4330'],['Terracota','#c65b3c'],['Vermelho','#c62828'],['Rosa','#eba0b2'],['Amarelo','#f2b830'],['Verde sálvia','#9caf88'],['Verde escuro','#2f5d46'],['Azul claro','#9cc7dd'],['Azul-marinho','#22395e'],['Lilás','#b49ad0'],['Cinza','#9a9a9a'],['Preto','#222222']];
+const K=[['Algodão-doce','#f2c6cf','#b7d3e6'],['Jardim','#bfd8bd','#f3ead9'],['Céu','#b7d3e6','#f3ead9'],['Pêssego','#f6c9ae','#f3ead9'],['Lavanda','#d3c5e5','#f3ead9'],['Baunilha','#f7e3a1','#bfd8bd'],['Areia','#d9bf9c','#f3ead9'],['Primavera','#bfd8bd','#f2c6cf']];
 // id, cômodo, nome, prioridade, quantidade(moradores p, visitas v, camas c/s, banheiros b), cor (a, b ou vazio), dica
 const L=[
+// móveis e eletros (o filtro usa a lista M)
+['cama-casal','quarto','Cama de casal',1,x=>x.c,'','','c'],
+['colchao-casal','quarto','Colchão de casal',1,x=>x.c,'','','c'],
+['cama-solt','quarto','Cama de solteiro',1,x=>x.s,'',''],
+['colchao-solt','quarto','Colchão de solteiro',1,x=>x.s,'','88 × 188 cm'],
+['guarda-roupa','quarto','Guarda-roupa',1,x=>Math.max(1,x.c+Math.ceil(x.s/2)),'',''],
+['criado','quarto','Mesa de cabeceira',2,x=>x.c*2+x.s,'',''],
+['ventilador','quarto','Ventilador',2,x=>Math.max(1,x.c+Math.ceil(x.s/2)),'',''],
+['espelho-q','quarto','Espelho de corpo inteiro',2,()=>1,'',''],
+['comoda','quarto','Cômoda',3,()=>1,'',''],
+['escrivaninha','quarto','Escrivaninha e cadeira',3,()=>1,'',''],
+['chuveiro','banheiro','Chuveiro',1,x=>x.b,'',''],
+['box-b','banheiro','Box ou cortina de banheiro',1,x=>x.b,'',''],
+['assento','banheiro','Assento sanitário',1,x=>x.b,'',''],
+['espelho-b','banheiro','Espelho de banheiro',2,x=>x.b,'',''],
+['gabinete','banheiro','Gabinete ou armário de banheiro',2,x=>x.b,'',''],
+['porta-t','banheiro','Porta-toalhas',1,x=>x.b,'',''],
+['sofa','sala','Sofá',1,()=>1,'',x=>x.p>3?'3 lugares ou mais':'2 ou 3 lugares'],
+['mesa-j','sala','Mesa de jantar',1,()=>1,'',x=>`${Math.max(4,x.p)} lugares ou mais`],
+['cadeira','sala','Cadeira de jantar',1,x=>Math.max(4,x.p+x.v),'',''],
+['tv','sala','Televisão',2,()=>1,'',''],
+['rack','sala','Rack ou painel de TV',2,()=>1,'',''],
+['roteador','sala','Internet e roteador',1,()=>1,'','Agende a instalação antes da mudança'],
+['varao','sala','Varão ou trilho de cortina',2,x=>1+Math.max(1,x.c+Math.ceil(x.s/2)),'','Sala e quartos'],
+['mesa-c','sala','Mesa de centro ou lateral',3,()=>1,'',''],
+['estante','sala','Estante ou prateleira',3,()=>1,'',''],
+['geladeira','cozinha','Geladeira',1,()=>1,'',x=>x.p>4?'A partir de 450 litros':x.p>2?'De 350 a 450 litros':'De 250 a 350 litros'],
+['fogao','cozinha','Fogão ou cooktop',1,()=>1,'',x=>x.p>4?'5 bocas ou mais':'4 bocas'],
+['botijao','cozinha','Botijão de gás e regulador',1,()=>1,'','Só se não tiver gás encanado'],
+['armario-c','cozinha','Armário de cozinha',1,()=>1,'',''],
+['filtro','cozinha','Filtro ou purificador de água',1,()=>1,'',''],
+['micro','cozinha','Micro-ondas',2,()=>1,'',x=>x.p>3?'30 litros ou mais':'De 20 a 30 litros'],
+['cafeteira','cozinha','Cafeteira ou coador',2,()=>1,'',''],
+['depurador','cozinha','Coifa ou depurador',3,()=>1,'',''],
+['forno','cozinha','Forno elétrico',3,()=>1,'','Só se o fogão não tiver forno'],
+['batedeira','cozinha','Batedeira',3,()=>1,'',''],
+['lava-lou','cozinha','Lava-louças',3,()=>1,'',''],
+['maquina','lavanderia','Máquina de lavar roupa',1,()=>1,'',x=>x.p>4?'14 kg ou mais':x.p>2?'De 11 a 13 kg':'De 8 a 10 kg'],
+['armario-l','lavanderia','Armário de lavanderia',3,()=>1,'',''],
+['aspirador','lavanderia','Aspirador de pó',2,()=>1,'',''],
+['escada','lavanderia','Escada doméstica',2,()=>1,'','3 a 5 degraus'],
+// primeira compra
+['papel-hig','banheiro','Papel higiênico (pacote)',1,()=>1,'','Leve no dia da mudança'],
+['sabao-mao','banheiro','Sabonete e xampu',1,()=>1,'','Leve no dia da mudança'],
+['deterg','cozinha','Detergente e esponja',1,()=>1,'','Leve no dia da mudança'],
+['saco-lixo','cozinha','Saco de lixo (pacote)',1,()=>1,'',''],
+['limpeza','lavanderia','Produtos de limpeza',1,()=>1,'','Desinfetante, água sanitária e multiuso'],
+['sabao-r','lavanderia','Sabão para roupa',1,()=>1,'',''],
+// enxoval
 ['jogo-casal','quarto','Jogo de cama de casal',1,x=>x.c*3,'a','Um em uso, um lavando, um guardado','c'],
 ['jogo-solt','quarto','Jogo de cama de solteiro',1,x=>x.s*3,'a','Colchão 88 × 188 cm'],
 ['travesseiro','quarto','Travesseiro',1,x=>x.p+x.v,'',''],
@@ -256,38 +348,64 @@ const L=[
 ['lampada','lavanderia','Lâmpada reserva',2,()=>3,'','Confira o soquete e a voltagem'],
 ['socorro','lavanderia','Caixa de primeiros socorros',1,()=>1,'','']
 ];
-const DEF={p:2,v:2,c:1,s:0,b:1,cama:'casal',data:'',orc:'',cores:{quarto:['#9caf88','#f3ead9'],banheiro:['#9cc7dd','#ffffff'],sala:['#c65b3c','#d9bf9c'],cozinha:['#f2b830','#c65b3c'],lavanderia:['#22395e','#9cc7dd']}};
-const G=[['p','Moradores',1,10],['v','Visitas de uma vez',0,10],['c','Camas de casal',0,5],['s','Camas de solteiro',0,8],['b','Banheiros',1,5]];
+const M=new Set('cama-casal colchao-casal cama-solt colchao-solt guarda-roupa criado ventilador espelho-q comoda escrivaninha chuveiro box-b espelho-b gabinete sofa mesa-j cadeira tv rack roteador mesa-c estante geladeira fogao botijao armario-c filtro micro cafeteira depurador forno batedeira lava-lou maquina armario-l aspirador liquid airf sandu ferro'.split(' '));
+// o mínimo para dormir, tomar banho e comer na primeira noite
+const PN=new Set('colchao-casal colchao-solt jogo-casal jogo-solt travesseiro chuveiro t-banho papel-hig sabao-mao geladeira fogao panelas deterg'.split(' '));
+// o que conferir antes de comprar
+const D={
+'cama-casal':'Meça o quarto e deixe espaço para andar em volta. Veja se já vem com colchão: a cama box costuma vir.','colchao-casal':'Confira o peso que ele suporta por pessoa e, se der, teste na loja.','cama-solt':'Se vier visita, a cama com outra embaixo economiza espaço.','colchao-solt':'Confira o peso que ele suporta.','guarda-roupa':'Meça parede, altura e porta do quarto. Pergunte se a montagem está incluída.',criado:'Compare a altura com a do colchão.',ventilador:'Confira a voltagem e o nível de ruído.',
+chuveiro:'Confira a voltagem. Potência, fio e disjuntor precisam combinar: peça para um eletricista ver.','box-b':'Veja antes se o imóvel já tem. A cortina é a saída mais barata.',assento:'Meça o vaso: o formato e a distância entre os furos mudam.',gabinete:'Meça o espaço e veja onde passa o encanamento.',
+sofa:'Meça a sala, a porta, o corredor e o elevador antes de comprar.','mesa-j':'Deixe espaço para puxar as cadeiras. A dobrável ajuda em sala pequena.',cadeira:'Compare com o conjunto que já vem com mesa.',tv:'Meça a distância do sofá até a parede antes de escolher o tamanho.',rack:'Precisa ser mais largo que a TV.',varao:'Compre mais largo que a janela.',
+geladeira:'Meça o vão, com folga para ventilar, e as portas por onde ela passa. Confira a voltagem e a etiqueta de consumo.',fogao:'Veja se é para gás de botijão ou encanado. O cooktop não tem forno.',botijao:'Compre em revenda autorizada. Mangueira e regulador precisam do selo do Inmetro e têm validade.','armario-c':'Meça tudo e marque onde ficam pia, tomadas e canos.',filtro:'Compare o preço do refil: ele é trocado de tempos em tempos.',micro:'Confira a voltagem e o espaço para ventilar.',depurador:'Precisa ter a largura do fogão ou mais.','lava-lou':'Veja se há ponto de água e esgoto por perto.',
+maquina:'Meça o espaço e confira voltagem, torneira e saída de água.',aspirador:'O vertical ocupa menos espaço. Confira a voltagem.',limpeza:'Nunca misture água sanitária com outros produtos.',
+'jogo-casal':'Algodão costuma ser mais fresco. Confira se o elástico serve na altura do seu colchão.','jogo-solt':'Algodão costuma ser mais fresco. Confira a altura do colchão.',travesseiro:'Quem dorme de lado costuma preferir um mais alto; de bruços, um mais baixo.','prot-casal':'O impermeável protege melhor. Veja se tem elástico em toda a volta.','prot-solt':'O impermeável protege melhor. Veja se tem elástico em toda a volta.','edredom-casal':'Confira se cabe na sua máquina de lavar.','edredom-solt':'Confira se cabe na sua máquina de lavar.',cabide:'Modelos iguais e finos ocupam menos espaço.','cortina-q':'Compre mais larga que a janela para fechar bem nas laterais.',
+'t-banho':'Compare a gramatura: quanto maior, mais grossa a toalha e mais demorada para secar.','t-rosto':'Se comprar junto com a de banho, a cor combina.','piso-b':'Prefira base que não escorrega.',anti:'Meça o box e veja se tem ventosas.','lixo-b':'Com tampa e pedal é mais prático.','papel-p':'Veja se é de parafuso ou de colar.',
+'cortina-s':'Meça do varão até o chão antes de comprar.','tapete-s':'Meça o espaço. É bom o tapete entrar embaixo da frente do sofá.',tomada:'Procure o selo do Inmetro e confira a potência máxima.',
+panelas:'Se o fogão for de indução, confirme se o fundo é compatível.',pressao:'Procure o selo do Inmetro.',frigi:'Uma pequena e uma grande resolvem o dia a dia.','prato-r':'Veja se pode ir ao micro-ondas e à lava-louças. Jogos completos podem sair mais em conta.','prato-f':'Compare com o preço de um jogo que já venha com prato raso.',copo:'Os empilháveis economizam espaço.',garfo:'Compare com o faqueiro completo, que já traz faca e colher.',faca:'Compare com o faqueiro completo.',colher:'Compare com o faqueiro completo.',facas:'Uma boa faca do chef e uma pequena já resolvem quase tudo.',utens:'Silicone ou nylon não risca panela antiaderente.',potes:'Confira se podem ir ao micro-ondas e ao freezer.',escorr:'Meça o espaço ao lado da pia.','lixo-c':'De 10 a 15 litros costuma bastar para poucas pessoas.',liquid:'Confira a voltagem antes de fechar a compra.',airf:'Confira a voltagem e o espaço na bancada.',sandu:'Confira a voltagem antes de fechar a compra.',
+rodo:'O mop com balde que torce poupa esforço.',varal:'Meça o espaço. O de chão não precisa de furo.','cesto-r':'Com divisória, já separa roupa clara de escura.',ferro:'Confira a voltagem antes de fechar a compra.',ferram:'Martelo, chaves de fenda, alicate e trena bastam para começar.',socorro:'Confira a validade dos itens do kit.'};
+// nome melhor para a busca da loja, quando o da lista não ajuda
+const Q={botijao:'kit regulador de gás com mangueira',roteador:'roteador wi-fi','box-b':'cortina para box de banheiro',varao:'varão de cortina',fogao:'fogão',cafeteira:'cafeteira',depurador:'depurador de ar cozinha',filtro:'purificador de água',rack:'rack para tv','mesa-c':'mesa de centro',estante:'estante',escrivaninha:'escrivaninha',gabinete:'gabinete de banheiro',deterg:'kit detergente e esponja','sabao-mao':'kit sabonete e shampoo',limpeza:'kit produtos de limpeza','sabao-r':'sabão líquido para roupa','papel-hig':'papel higiênico','saco-lixo':'saco de lixo',maquina:'máquina de lavar',escada:'escada doméstica',coberta:'manta cobertor',cabide:'kit cabide','t-lavabo':'toalha de lavabo',sabonet:'kit porta sabonete e porta escova','cesto-b':'cesto organizador banheiro',tomada:'filtro de linha',lumin:'luminária de sala',vaso:'vaso decorativo',quadro:'quadro decorativo sala',tigela:'bowl',xicara:'caneca',utens:'kit utensílios de cozinha',abridor:'kit abridor de lata e saca rolhas',ralador:'kit ralador peneira escorredor',potes:'kit potes com tampa',mantim:'jogo porta mantimentos',luva:'luva térmica de cozinha',airf:'fritadeira sem óleo air fryer',vassoura:'kit vassoura e pá',rodo:'mop com balde',microf:'kit pano de microfibra',ferro:'ferro de passar a vapor',ferram:'kit ferramentas casa',lampada:'lâmpada led',socorro:'kit primeiros socorros'};
+const LO=[['Mercado Livre',q=>'https://lista.mercadolivre.com.br/'+encodeURIComponent(nz(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''))],['Amazon',q=>'https://www.amazon.com.br/s?k='+encodeURIComponent(q)],['Magalu',q=>'https://www.magazineluiza.com.br/busca/'+encodeURIComponent(q)+'/']];
+const DEF={p:2,v:2,c:1,s:0,b:1,cama:'casal',data:'',orc:'',cores:{quarto:['#b7d3e6','#f3ead9'],banheiro:['#bfd8bd','#f3ead9'],sala:['#f6c9ae','#f3ead9'],cozinha:['#f7e3a1','#bfd8bd'],lavanderia:['#d3c5e5','#b7d3e6']}};
+// cores padrão da primeira versão: quem nunca mudou passa para as novas
+const VELHAS='{"quarto":["#9caf88","#f3ead9"],"banheiro":["#9cc7dd","#ffffff"],"sala":["#c65b3c","#d9bf9c"],"cozinha":["#f2b830","#c65b3c"],"lavanderia":["#22395e","#9cc7dd"]}';
+const G=[['p','Moradores',1,10],['v','Visitas no mesmo dia',0,10,'Quem vem dormir ou comer na sua casa. Aumenta travesseiros, cobertores, toalhas, pratos, copos e talheres.'],['c','Camas de casal',0,5],['s','Camas de solteiro',0,8],['b','Banheiros',1,5]];
 
-const F=[['falta','Falta comprar'],['1','Antes de mudar'],['ok','Já tenho'],['gift','Presentes'],['all','Tudo']],P={1:'Antes de mudar',2:'No primeiro mês',3:'Pode esperar'};
+// medidas da casa: chave, nome, campos (largura, altura, fundo) e itens que usam
+const MD=[['gel','Vão da geladeira',3,['geladeira']],['fog','Vão do fogão',3,['fogao']],['maq','Vão da máquina de lavar',3,['maquina']],['porta','Porta de entrada',2,[]],['elev','Elevador ou escada',3,[]],['sofa','Parede do sofá',2,['sofa']],['roupa','Parede do guarda-roupa',2,['guarda-roupa']],['jsala','Janela da sala',2,['cortina-s']],['jquarto','Janela do quarto',2,['cortina-q']],['box','Box do banheiro',2,['box-b','anti']]],LAF=['Largura','Altura','Fundo'];
+const F=[['um','Primeira noite'],['falta','Falta comprar'],['1','Antes de mudar'],['mov','Móveis e eletros'],['ok','Já tenho'],['gift','Presentes'],['all','Tudo']],P={1:'Antes de mudar',2:'No primeiro mês',3:'Pode esperar'};
 const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>';
-let cfg=structuredClone(DEF),its={},view='lista',cr='quarto',alvo=0,fil='falta',ab=['quarto'],eid=null,wz=null,db=null,ready=false,novo=false,mode='',tt;
+let cfg=structuredClone(DEF),its={},view='lista',cr='quarto',alvo=0,fil='falta',ab=['quarto'],eid=null,wz=null,db=null,ready=false,tudo=false,novo=false,mode='',tt;
 const ui=()=>({view,cr,alvo,fil,ab,wz:$('wz').open?wz:null,busca:$('busca').value,eid:$('dlg').open?eid:null,ed:$('dlg').open?ef():null});
 const num=s=>{s=String(s??'').replace(/[^\d.,]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return +s||0};
 const rs=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:n%1?2:0});
 const hex=h=>/^#[0-9a-f]{6}$/i.test(h)?h:'#ffffff',cn=h=>(C.find(c=>c[1]===h)||['Cor personalizada'])[0];
-const pal=r=>(cfg.cores?.[r]||DEF.cores[r]).map(hex);
+const pal=r=>{const p=cfg.cores?.[r];return(Array.isArray(p)&&p.length===2?p:DEF.cores[r]).map(hex)};
 const base=l=>({id:l[0],room:l[1],nome:l[2],pri:l[3],auto:l[4](cfg),cor:l[5],obs:(typeof l[6]=='function'?l[6](cfg):l[6])||(l[7]?{casal:'138 × 188 cm',queen:'158 × 198 cm',king:'193 × 203 cm'}[cfg.cama]:'')});
 
 function all(){
   const a=L.map(l=>{const b=base(l),o=its[b.id]||{};return{...b,...o,q:o.q||b.auto,auto:b.auto}});
   for(const id in its)if(its[id].novo)a.push({auto:1,cor:'',...its[id],q:its[id].q||1,id});
-  return a.filter(i=>!i.del&&i.q>0).map(i=>{const t=i.ok?i.q:Math.min(+i.tem||0,i.q);return{...i,tem:t,ok:t>=i.q,pri:P[i.pri]?+i.pri:3,room:R[i.room]?i.room:'sala'}});
+  return a.filter(i=>!i.del&&i.q>0).map(i=>{const t=i.ok?i.q:Math.min(+i.tem||0,i.q);return{...i,tem:t,ok:t>=i.q,pri:P[i.pri]?+i.pri:3,room:Object.hasOwn(R,i.room)?i.room:'sala'}});
 }
 const corOf=i=>i.cor==='a'?pal(i.room)[0]:i.cor==='b'?pal(i.room)[1]:i.cor?hex(i.cor):'';
+const medida=id=>{const m=MD.find(m=>m[3].includes(id)),v=m&&cfg.med?.[m[0]];return v?LAF.map((n,k)=>num(v[k])?`${n.toLowerCase()} ${num(v[k]).toLocaleString('pt-BR')} cm`:'').filter(Boolean).join(', '):''};
+const termo=i=>{const l=L.find(l=>l[0]===i.id),c=corOf(i),n=cn(c);let t=String(its[i.id]?.nome||Q[i.id]||i.nome);t=t.toWellFormed?.()??t;if(l?.[7]&&cfg.cama!=='casal')t=t.replace(/(de )?casal/i,cfg.cama);return(t+(c&&n!=='Cor personalizada'?' '+n.toLowerCase():'')).replace(/[-/]/g,' ')};
 const duo=(a,b)=>`<span class="duo"><i style="background:${a}"></i><i style="background:${b}"></i></span>`;
 const set=(el,h)=>{if(el._h===h)return;const f=el.contains(document.activeElement)&&document.activeElement.id;el._h=h;el.innerHTML=h;if(f)$(f)?.focus({preventScroll:true})};
-const steps=(ks,o,x)=>G.filter(g=>ks.includes(g[0])).map(g=>`<div class="st"><b>${g[1]}</b><div><button id="${x}m-${g[0]}" data-k="${g[0]}" data-n="-1" aria-label="Diminuir: ${g[1]}">−</button><output>${+o[g[0]]||0}</output><button id="${x}n-${g[0]}" data-k="${g[0]}" data-n="1" aria-label="Aumentar: ${g[1]}">+</button></div></div>`).join('');
+const steps=(ks,o,x)=>G.filter(g=>ks.includes(g[0])).map(g=>`<div class="st"><b>${g[1]}${g[4]?`<small>${g[4]}</small>`:''}</b><div><button id="${x}m-${g[0]}" data-k="${g[0]}" data-n="-1" aria-label="Diminuir: ${g[1]}">−</button><output>${+o[g[0]]||0}</output><button id="${x}n-${g[0]}" data-k="${g[0]}" data-n="1" aria-label="Aumentar: ${g[1]}">+</button></div></div>`).join('');
 const passo=(e,o)=>{const b=e.target.closest('[data-n]');if(!b)return;const g=G.find(g=>g[0]===b.dataset.k),n=Math.min(g[3],Math.max(g[2],(+o[g[0]]||0)+ +b.dataset.n));return n===o[g[0]]?null:{[g[0]]:n}};
+const ob=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const cmp=i=>!i.ok&&!i.quem&&!i.pedir;
 const nz=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 function render(){
-  const a=all(),ok=a.filter(i=>i.ok),ur=a.filter(i=>!i.ok&&i.pri===1&&!i.quem);
+  const a=all(),ok=a.filter(i=>i.ok),ur=a.filter(i=>cmp(i)&&i.pri===1);
   document.body.dataset.v=view;
   for(const b of document.querySelectorAll('nav button'))b.dataset.v===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
   let dias='';
   if(cfg.data){const [y,m,d]=cfg.data.split('-').map(Number),n=new Date(),k=Math.round((new Date(y,m-1,d)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);dias=k>1?` Faltam ${k} dias.`:k===1?' A mudança é amanhã.':k===0?' A mudança é hoje.':''}
   if(ready){$('resumo').textContent=`${ok.length} de ${a.length} itens prontos`;$('pg').style.width=ok.length/(a.length||1)*100+'%';$('sub').textContent=(ur.length?`${ur.length} para comprar antes de mudar.`:'Tudo certo para mudar.')+dias+' Toque num cômodo para abrir a lista dele.'}
-  for(const g of document.querySelectorAll('#house g[data-r]')){const r=g.dataset.r,[x,y]=pal(r),t=a.filter(i=>i.room===r);g.style.setProperty('--a',x);g.style.setProperty('--b',y);g.classList.toggle('sel',r===cr);g.querySelector('.n').textContent=`${t.filter(i=>i.ok).length} de ${t.length}`}
+  for(const g of document.querySelectorAll('#house g[data-r]')){const r=g.dataset.r,[x,y]=pal(r),t=a.filter(i=>i.room===r);g.style.setProperty('--a',x);g.style.setProperty('--b',y);g.classList.toggle('sel',r===cr);g.querySelector('.n').textContent=`${t.filter(i=>i.ok).length} de ${t.length}`;g.setAttribute('aria-label',`${R[r]} ${t.filter(i=>i.ok).length} de ${t.length} prontos`)}
   $('crn').textContent=R[cr];const pc=pal(cr),at=pc[alvo];
   [...$('alvo').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===alvo);b.firstChild.style.background=pc[i]});
   set($('combo'),K.map((k,i)=>`<button id="c-${i}" data-i="${i}" aria-pressed="${k[1]===pc[0]&&k[2]===pc[1]}">${duo(k[1],k[2])}${k[0]}</button>`).join(''));
@@ -297,33 +415,43 @@ function render(){
   const buy=a.filter(i=>!i.quem),s=f=>buy.reduce((t,i)=>t+num(i.preco)*f(i),0),g1=s(i=>i.tem),g2=s(i=>i.q-i.tem),o=num(cfg.orc),sem=buy.filter(i=>!num(i.preco)).sort((x,y)=>x.ok-y.ok||x.pri-y.pri);
   $('g1').textContent=rs(g1);$('g2').textContent=rs(g2);$('g3l').textContent=o&&g1+g2>o?'Passou do limite em':'Sobra';$('g3').textContent=o?rs(Math.abs(o-g1-g2)):'–';
   const T=Math.max(o,g1+g2)||1;$('bar').children[0].style.width=g1/T*100+'%';$('bar').children[1].style.width=g2/T*100+'%';
+  for(const e of $('med').querySelectorAll('input'))if(document.activeElement!==e)e.value=cfg.med?.[e.dataset.m]?.[e.dataset.i]||'';
+  let so=0;for(const r in R){const v=buy.filter(i=>i.room===r),j=v.reduce((t,i)=>t+num(i.preco)*i.tem,0),f=v.reduce((t,i)=>t+num(i.preco)*(i.q-i.tem),0),l=num(cfg.orcs?.[r]),e=$('o-'+r),w=e.closest('.oc');so+=l;if(document.activeElement!==e)e.value=cfg.orcs?.[r]||'';w.classList.toggle('pass',!!l&&j+f>l);w.querySelector('small').textContent=`Gastou ${rs(j)}, falta ${rs(f)}.`+(l?j+f>l?` Passa ${rs(j+f-l)} do limite.`:` Sobra ${rs(l-j-f)}.`:'');w.querySelector('.bb').hidden=!l;w.querySelector('i').style.width=l?Math.min(100,(j+f)/l*100)+'%':0}
+  $('orct').textContent=!so?'Se quiser, ponha um limite para cada cômodo.':o?so>o?`Os cômodos somam ${rs(so)}, mais que o total de ${rs(o)}.`:`Você já dividiu ${rs(so)} de ${rs(o)}.`:`Os cômodos somam ${rs(so)}.`;
   $('g4').textContent=sem.length?`${sem.length} itens sem preço. O total só conta os que têm.`:'Todos os itens têm preço.';
   set($('semp'),sem.slice(0,12).map(i=>`<button id="s-${esc(i.id)}" data-id="${esc(i.id)}">${esc(i.nome)}<span>Pôr preço</span></button>`).join(''));
-  const has=(i,f)=>f==='all'||(f==='ok'?i.ok:f==='gift'?!!i.quem:!i.ok&&(f==='falta'||i.pri===1));
+  const has=(i,f)=>f==='all'||(f==='ok'?i.ok:f==='gift'?!!(i.quem||i.pedir&&!i.ok):cmp(i)&&(f==='falta'||(f==='um'?PN.has(i.id):f==='mov'?M.has(i.id):i.pri===1)));
   set($('fil'),F.map(f=>`<button id="f-${f[0]}" data-f="${f[0]}" aria-pressed="${f[0]===fil}">${f[1]} (${a.filter(i=>has(i,f[0])).length})</button>`).join(''));
+  const pn=a.filter(i=>PN.has(i.id)),pf=pn.filter(cmp).length;$('prim').hidden=!pf||fil==='um';$('primt').textContent=`${pf===1?'Falta 1 item':`Faltam ${pf} itens`} para dormir, tomar banho e comer na primeira noite.`;
+  const fc=a.filter(cmp),dc=fc.filter(i=>i.room===cr).sort((x,y)=>x.pri-y.pri);
+  set($('csala'),Object.keys(R).map(r=>`<button id="cs-${r}" data-r="${r}" aria-pressed="${r===cr}">${R[r]} (${fc.filter(i=>i.room===r).length})</button>`).join(''));
+  set($('cartoes'),dc.slice(0,tudo?999:9).map(i=>{const c=corOf(i),id=esc(i.id),d=D[i.id],t=termo(i);
+    return`<article class="ct"><div class="cab"><h3>${esc(i.nome)}</h3>${c?`<span class="duo"><i style="background:${c}" title="${cn(c)}"></i></span>`:''}</div><p class="small">${P[i.pri]} · ${i.q-i.tem>1?'faltam':'falta'} ${+i.q-i.tem}${i.obs?' · '+esc(i.obs):''}</p>${medida(i.id)?`<p><strong>Seu espaço:</strong> ${esc(medida(i.id))}</p>`:''}${d?`<p>${d}</p>`:''}<div class="lojas">${LO.map(([n,u],k)=>`<a id="l${k}-${id}" href="${esc(u(t))}" target="_blank" rel="noopener noreferrer" aria-label="Buscar ${esc(i.nome)} em ${n} (abre outra página)">${n}</a>`).join('')}</div><button id="b-${id}" data-id="${id}">Já comprei</button></article>`}).join('')||'<p>Nada falta neste cômodo.</p>');
+  $('vermais').hidden=tudo||dc.length<=9;$('vermais').textContent=`Ver mais ${dc.length-9}`;
+  if($('pr').open)prr(a);
   const q=nz($('busca').value.trim()),vis=a.filter(i=>q?nz(i.nome).includes(q):has(i,fil)).sort((x,y)=>x.pri-y.pri);
   set($('lista'),Object.keys(R).map(r=>{const v=vis.filter(i=>i.room===r);if(!v.length)return'';const t=a.filter(i=>i.room===r),op=q||ab.includes(r);let last=0;
     return`<section id="r-${r}"><button class="rh" id="h-${r}" data-r="${r}" aria-expanded="${!!op}">${duo(...pal(r))}<span>${R[r]}</span><span>${t.filter(i=>i.ok).length} de ${t.length}</span>${SETA}</button>`+(op?v.map(i=>{const c=corOf(i),id=esc(i.id),h=i.pri!==last?`<p class="ph">${P[last=i.pri]}</p>`:'';
-    return h+`<div class="it ${i.ok?'ok':''}"><input type="checkbox" id="k-${id}" data-id="${id}" ${i.ok?'checked':''} aria-label="Já tenho: ${esc(i.nome)}"><button class="nm" id="i-${id}" data-id="${id}"><b>${esc(i.nome)}</b><small>${c?`<span><i style="background:${c}"></i>${cn(c)}</span>`:''}${i.obs?`<span>${esc(i.obs)}</span>`:''}${i.quem?`<span>Presente de ${esc(i.quem)}</span>`:''}${num(i.preco)?`<span>${rs(num(i.preco)*i.q)}</span>`:''}</small></button>${i.q>1&&!i.ok?`<button class="mais" id="p-${id}" data-m="${id}" aria-label="Somar um: ${esc(i.nome)}, tenho ${i.tem} de ${i.q}">${i.tem} de ${+i.q}&nbsp; +</button>`:`<span style="padding:0 12px;font-weight:600">${+i.q>1?+i.q:''}</span>`}</div>`}).join(''):'')+'</section>'}).join('')||`<p style="padding:24px 0">${q?'Nenhum item com esse nome. Você pode adicionar abaixo.':fil==='gift'?'Nenhum presente ainda. Toque num item e escreva quem vai dar.':fil==='ok'?'Marque a bolinha de um item quando comprar.':'Tudo comprado por aqui.'}</p>`);
+    return h+`<div class="it ${i.ok?'ok':''}"><input type="checkbox" id="k-${id}" data-id="${id}" ${i.ok?'checked':''} aria-label="Já tenho: ${esc(i.nome)}"><button class="nm" id="i-${id}" data-id="${id}"><b>${esc(i.nome)}</b><small>${c?`<span><i style="background:${c}"></i>${cn(c)}</span>`:''}${i.obs?`<span>${esc(i.obs)}</span>`:''}${i.quem?`<span>Presente de ${esc(i.quem)}</span>`:''}${i.pedir&&!i.quem&&!i.ok?'<span>Na lista de presentes</span>':''}${num(i.preco)?`<span>${rs(num(i.preco)*i.q)}</span>`:''}</small></button>${i.q>1&&!i.ok?`<button class="mais" id="p-${id}" data-m="${id}" aria-label="Somar um: ${esc(i.nome)}, tenho ${i.tem} de ${i.q}">${i.tem} de ${+i.q}&nbsp; +</button>`:`<span style="padding:0 12px;font-weight:600">${+i.q>1?+i.q:''}</span>`}</div>`}).join(''):'')+'</section>'}).join('')||`<p style="padding:24px 0">${q?'Nenhum item com esse nome. Você pode adicionar abaixo.':fil==='gift'?'Nenhum presente ainda. Toque em Montar lista de presentes, aqui embaixo.':fil==='um'?'Tudo pronto para a primeira noite.':fil==='ok'?'Marque a bolinha de um item quando comprar.':'Tudo comprado por aqui.'}</p>`);
 }
 // salvar
 const busy={},next={};
 function put(path,val,undo){
-  if(mode==='local'){try{localStorage.setItem('enxoval',JSON.stringify({cfg,its}))}catch{}return}
+  if(mode==='local'){try{localStorage.setItem('enxoval',JSON.stringify({cfg,its}))}catch{toast('Não consegui salvar neste navegador. Baixe uma cópia na aba Casa.')}return}
   next[path]=[val,undo];if(busy[path])return;busy[path]=1;
   (async()=>{while(next[path]){const[v,u]=next[path];delete next[path];try{await db.doc(path).set(v)}catch(e){if(!next[path]){u?.();render();toast('Não consegui salvar. Confira a internet e tente de novo.')}}}busy[path]=0})();
 }
-function sc(p){if(!ready)return;const old=cfg;cfg={...cfg,...p};render();put('enxoval/config',structuredClone(cfg),()=>cfg=old)}
-function si(id,p){if(!ready)return;const old=its[id];const n={...old,...p};for(const k in n)if(n[k]===undefined)delete n[k];its={...its,[id]:n};render();put('itens/'+id,n,()=>{its={...its};old?its[id]=old:delete its[id]})}
+function sc(p){if(!ready)return;const old=cfg;cfg={...cfg,...p,t:Date.now()};render();put('enxoval/config',structuredClone(cfg),()=>cfg=old)}
+function si(id,p){if(!ready)return;const old=its[id];const n={...old,...p,t:Date.now()};for(const k in n)if(n[k]===undefined)delete n[k];its={...its,[id]:n};render();put('itens/'+id,n,()=>{its={...its};old?its[id]=old:delete its[id]})}
 
-function toast(t,...b){const e=$('toast');e.textContent='';const s=document.createElement('span');s.textContent=t;e.append(s);for(const[n,f]of b){const x=document.createElement('button');x.textContent=n;x.onclick=()=>{e.hidden=true;f()};e.append(x)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,b.length?7000:2500)}
+function toast(t,...b){const e=$('toast');e.textContent='';const s=document.createElement('span');s.textContent=t;e.append(s);for(const[n,f]of b){const x=document.createElement('button');x.textContent=n;x.onclick=()=>{e.hidden=true;f()};e.append(x)}([...document.querySelectorAll('dialog[open]')].pop()||document.body).append(e);e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,b.length?7000:2500)}
 function marca(id,n){const i=all().find(i=>i.id===id);if(!i)return;const o=its[id]||{},v={ok:o.ok,tem:o.tem},f=n>=i.q;si(id,{ok:f,tem:f||n<1?undefined:n});
   if(f)toast('Pronto!',...(num(i.preco)||i.quem?[]:[['Pôr preço',()=>abre(id,null,1)]]),['Desfazer',()=>si(id,v)])}
 // abas e casinha
 const vai=v=>{view=v;$('toast').hidden=true;render();scrollTo(0,0)};
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)vai(b.dataset.v)};
-function comodo(r){cr=r;if(view==='lista'){if(!ab.includes(r))ab=[...ab,r];$('busca').value='';if(!all().some(i=>i.room===r&&!i.ok)||fil!=='falta')fil=all().some(i=>i.room===r&&!i.ok)?'falta':'all'}render();if(view==='lista')$('r-'+r)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-for(const g of document.querySelectorAll('#house g[data-r]')){const r=g.dataset.r,w=g.querySelector('.wall');[[R[r],17,''],['',33,'n']].forEach(([s,y,c])=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',+w.getAttribute('x')+7);t.setAttribute('y',+w.getAttribute('y')+y);t.setAttribute('class',c);t.textContent=s;g.append(t)});g.setAttribute('role','button');g.setAttribute('tabindex',0);g.setAttribute('aria-label',R[r]);g.onclick=()=>ready&&comodo(r);g.onkeydown=e=>{if(ready&&(e.key==='Enter'||e.key===' ')){e.preventDefault();comodo(r)}}}
+function comodo(r){cr=r;if(view==='lista'){if(!ab.includes(r))ab=[...ab,r];$('busca').value='';if(!all().some(i=>i.room===r&&cmp(i))||fil!=='falta')fil=all().some(i=>i.room===r&&cmp(i))?'falta':'all'}render();if(view==='lista')$('r-'+r)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+for(const g of document.querySelectorAll('#house g[data-r]')){const r=g.dataset.r,w=g.querySelector('.wall');[[R[r],17,''],['',30,'n']].forEach(([s,y,c])=>{const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('x',+w.getAttribute('x')+7);t.setAttribute('y',+w.getAttribute('y')+y);t.setAttribute('class',c);t.textContent=s;g.append(t)});g.setAttribute('role','button');g.setAttribute('tabindex',0);g.setAttribute('aria-label',R[r]);g.onclick=()=>ready&&comodo(r);g.onkeydown=e=>{if(ready&&(e.key==='Enter'||e.key===' ')){e.preventDefault();comodo(r)}}}
 // cores
 const pinta=p=>sc({cores:{...DEF.cores,...cfg.cores,[cr]:p}}),pick=c=>{const p=pal(cr);p[alvo]=c;pinta(p)};
 $('combo').onclick=e=>{const b=e.target.closest('button');if(b)pinta(K[b.dataset.i].slice(1))};
@@ -332,21 +460,36 @@ $('sw').onclick=e=>{if(e.target.dataset.c)pick(e.target.dataset.c)};
 $('sw').onchange=e=>{if(e.target.id==='outra')pick(e.target.value)};
 const casaToda=p=>Object.fromEntries(Object.keys(R).map(r=>[r,p]));
 $('todos').onclick=()=>{const old=cfg.cores;sc({cores:casaToda(pal(cr))});toast('Casa toda pintada.',['Desfazer',()=>sc({cores:old})])};
+$('pastel').onclick=()=>{const old=cfg.cores;sc({cores:structuredClone(DEF.cores)});toast('Casa em tons pastel.',['Desfazer',()=>sc({cores:old})])};
+const primeiro=()=>{fil=all().some(i=>cmp(i)&&PN.has(i.id))?'um':'falta';if(fil==='um')ab=Object.keys(R);$('busca').value=''};
+$('primv').onclick=()=>{primeiro();render();$('f-um').focus()};
+// comprar
+$('csala').onclick=e=>{const b=e.target.closest('button');if(b){cr=b.dataset.r;tudo=false;render()}};
+$('vermais').onclick=()=>{tudo=true;render();$('cartoes').children[9]?.querySelector('a').focus()};
+$('cartoes').onclick=e=>{const b=e.target.closest('button');if(b){const n=[...$('cartoes').children].indexOf(b.closest('.ct'));marca(b.dataset.id,1e4);const v=$('cartoes').querySelectorAll('.ct button');(v[Math.min(n,v.length-1)]||$('cs-'+cr)).focus({preventScroll:true})}};
 // casa, gastos e lista
 $('gente').onclick=e=>{const p=passo(e,cfg);if(p)sc(p)};
 for(const k of['cama','data','orc'])$(k).onchange=e=>sc({[k]:e.target.value});
+$('orcs').innerHTML=Object.keys(R).map(r=>`<div class="oc"><label for="o-${r}">${R[r]}<small></small></label><input id="o-${r}" data-r="${r}" inputmode="decimal" maxlength="10" placeholder="Limite R$"><div class="bb"><i></i></div></div>`).join('');
+$('orcs').onchange=e=>sc({orcs:{...cfg.orcs,[e.target.dataset.r]:e.target.value}});
 $('semp').onclick=e=>{const b=e.target.closest('button');if(b)abre(b.dataset.id,null,1)};
-$('fil').onclick=e=>{if(e.target.dataset.f){fil=e.target.dataset.f;$('busca').value='';render()}};$('busca').oninput=render;
+$('fil').onclick=e=>{if(e.target.dataset.f){fil=e.target.dataset.f;if(fil==='um')ab=Object.keys(R);$('busca').value='';render()}};$('busca').oninput=render;
 $('lista').onchange=e=>{const id=e.target.dataset.id;if(id)marca(id,e.target.checked?1e4:0)};
 $('lista').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{id,m,r}=b.dataset;if(id)abre(id);else if(m)marca(m,all().find(i=>i.id===m).tem+1);else if(r){ab=ab.includes(r)?ab.filter(x=>x!==r):[...ab,r];render()}};
 // perguntas iniciais
-const W=[['Quem vai morar?',()=>steps(['p','v'],wz.d,'w')],['Como é a casa?',()=>steps(['c','s','b'],wz.d,'w')],['De que cores você gosta?',()=>`<div class="combo"><button id="wc-x" data-i="-1" aria-pressed="${wz.k==null}">${duo('#9caf88','#c65b3c')}Variadas</button>`+K.map((k,i)=>`<button id="wc-${i}" data-i="${i}" aria-pressed="${wz.k===i}">${duo(k[1],k[2])}${k[0]}</button>`).join('')+'</div>'],['Quando é a mudança?',()=>`<label for="w-data">Dia da mudança<input type="date" id="w-data" value="${esc(wz.d.data)}"></label><p class="small" style="margin-top:10px">Se ainda não sabe, deixe vazio. Dá para mudar tudo depois.</p>`]];
+const W=[['Quem vai morar?',()=>steps(['p','v'],wz.d,'w')],['Como é a casa?',()=>steps(['c','s','b'],wz.d,'w')],['O que você já tem?',()=>{const x={...cfg,...wz.d};return'<p class="small">Toque no que já tem. Se vai começar do zero, é só continuar.</p>'+Object.keys(R).map(r=>{const v=L.filter(l=>l[1]===r&&M.has(l[0])&&l[4](x)>0&&!its[l[0]]?.del);return v.length?`<h3 style="font-size:17px;margin:14px 0 8px">${R[r]}</h3><div class="chips">`+v.map(l=>`<button id="wt-${l[0]}" data-tem="${l[0]}" aria-pressed="${wz.tem.includes(l[0])}">${esc(its[l[0]]?.nome||l[2])}</button>`).join('')+'</div>':''}).join('')}],['De que cores você gosta?',()=>`<div class="combo"><button id="wc-x" data-i="-1" aria-pressed="${wz.k===-1}">${duo('#b7d3e6','#f6c9ae')}Variadas</button>`+K.map((k,i)=>`<button id="wc-${i}" data-i="${i}" aria-pressed="${wz.k===i}">${duo(k[1],k[2])}${k[0]}</button>`).join('')+'</div>'],['Quando é a mudança?',()=>`<label for="w-data">Dia da mudança<input type="date" id="w-data" value="${esc(wz.d.data)}"></label><p class="small" style="margin-top:10px">Se ainda não sabe, deixe vazio. Dá para mudar tudo depois.</p>`]];
 function wr(){$('wp').textContent=`Pergunta ${wz.n+1} de ${W.length}`;$('wt').textContent=W[wz.n][0];set($('wb'),W[wz.n][1]());$('wv').textContent=wz.n?'Voltar':'Pular';$('wn').textContent=wz.n<W.length-1?'Continuar':'Ver minha lista'}
-function wopen(o){wz=o||{n:0,k:null,d:{p:cfg.p,v:cfg.v,c:cfg.c,s:cfg.s,b:cfg.b,data:cfg.data}};wr();if(!$('wz').open)$('wz').showModal()}
-$('wb').onclick=e=>{const p=passo(e,wz.d),b=e.target.closest('[data-i]');if(p)Object.assign(wz.d,p);if(b)wz.k=+b.dataset.i<0?null:+b.dataset.i;if(p||b)wr()};
+function wopen(o){wz=o||{n:0,toque:[],tem:[...M].filter(id=>its[id]?.ok||all().some(i=>i.id===id&&i.ok)),k:JSON.stringify(cfg.cores)===JSON.stringify(DEF.cores)?-1:null,d:{p:cfg.p,v:cfg.v,c:cfg.c,s:cfg.s,b:cfg.b,data:cfg.data}};wz.tem??=[];wz.toque??=[];wr();if(!$('wz').open)$('wz').showModal()}
+$('wb').onclick=e=>{const p=passo(e,wz.d),b=e.target.closest('[data-i]'),t=e.target.closest('[data-tem]')?.dataset.tem;if(t){wz.tem=wz.tem.includes(t)?wz.tem.filter(x=>x!==t):[...wz.tem,t];wz.toque.push(t);wr()}if(p)Object.assign(wz.d,p);if(b)wz.k=+b.dataset.i;if(p||b)wr()};
 $('wb').oninput=e=>{if(e.target.id==='w-data')wz.d.data=e.target.value};
-$('wv').onclick=()=>{if(wz.n){wz.n--;wr()}else{$('wz').close();sc({})}};
-$('wn').onclick=()=>{if(wz.n<W.length-1){wz.n++;wr();$('wt').focus();return}const k=wz.k;$('wz').close();sc({...wz.d,...(k==null?{}:{cores:casaToda(K[k].slice(1))})});vai('lista')};
+$('wv').onclick=()=>{if(wz.n){wz.n--;wr()}else{$('wz').close();novo=false;put('enxoval/config',structuredClone(cfg))}};
+$('wn').onclick=()=>{if(wz.n<W.length-1){wz.n++;wr();$('wt').focus();return}const k=wz.k;$('wz').close();sc({...wz.d,...(k==null?{}:{cores:k<0?structuredClone(DEF.cores):casaToda(K[k].slice(1))})});for(const i of all())if(wz.toque.includes(i.id)&&i.ok!==wz.tem.includes(i.id))si(i.id,{ok:!i.ok||undefined,tem:undefined});primeiro();vai('lista')};
+$('indica').onclick=()=>zap('Achei este app para montar o enxoval da casa nova. Ele calcula as quantidades para você: https://jlsanches-dev.github.io/enxoval-casa-nova/');
+$('apaga').onclick=()=>$('ap').showModal();$('apn').onclick=()=>$('ap').close();
+$('aps').onclick=()=>{try{localStorage.removeItem('enxoval');location.reload()}catch{toast('Não consegui apagar. Limpe os dados do site no navegador.')}};
+addEventListener('storage',e=>{if(mode==='local'&&(e.key==='enxoval'||e.key===null)&&e.newValue===null)location.reload()});
+$('med').innerHTML=MD.map(m=>`<fieldset><legend>${m[1]}</legend><div>${LAF.slice(0,m[2]).map((n,i)=>`<label for="m-${m[0]}-${i}">${n}<input id="m-${m[0]}-${i}" data-m="${m[0]}" data-i="${i}" inputmode="decimal" maxlength="6"></label>`).join('')}</div></fieldset>`).join('');
+$('med').onchange=e=>{const{m,i}=e.target.dataset,v=[...(cfg.med?.[m]||['','',''])];v[i]=e.target.value.trim();sc({med:{...cfg.med,[m]:v}})};
 $('refaz').onclick=()=>wopen();
 // editar
 $('e-room').innerHTML=Object.keys(R).map(r=>`<option value="${r}">${R[r]}</option>`).join('');
@@ -366,22 +509,91 @@ $('ed').onsubmit=e=>{e.preventDefault();const v=ef(),l=L.find(l=>l[0]===eid),b=l
   for(const k of['preco','quem'])if(!v[k])v[k]=undefined;
   const id=eid||'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),nv=!eid;
   if(nv){$('busca').value='';if(!ab.includes(v.room))ab=[...ab,v.room]}
+  if(nv&&Object.keys(its).length>=MAX)return toast('Sua lista chegou ao limite de itens.');
   $('dlg').close();si(id,nv?{...v,novo:true}:v);toast(nv?'Item adicionado.':'Salvo.')};
 $('e-del').onclick=()=>{const id=eid;$('dlg').close();si(id,{del:true});toast('Item tirado da lista.',['Desfazer',()=>si(id,{del:undefined})])};
 // copiar
-async function copia(tit){
-  const l=all().filter(i=>!i.ok&&!i.quem);if(!l.length)return toast('Não tem nada para copiar.');
-  const t=tit+'\n'+Object.keys(R).map(r=>{const v=l.filter(i=>i.room===r);return v.length?`\n*${R[r]}*\n`+v.map(i=>{const c=corOf(i);return`- ${i.q-i.tem} ${i.nome}${c?` (${cn(c)==='Cor personalizada'?c:cn(c).toLowerCase()})`:''}${i.obs?`, ${i.obs}`:''}`}).join('\n')+'\n':''}).join('');
-  try{await navigator.clipboard.writeText(t);toast('Copiado. Agora é só colar na conversa.')}catch{$('ctx').value=t;$('cp').showModal();$('ctx').select()}
+const corta=(tit,f)=>{const l=all().filter(i=>!i.ok&&!i.quem&&f(i));return l.length?tit+'\n'+Object.keys(R).map(r=>{const v=l.filter(i=>i.room===r);return v.length?`\n*${R[r]}*\n`+v.map(i=>{const c=corOf(i);return`- ${i.q-i.tem} ${i.nome}${c?` (${cn(c)==='Cor personalizada'?c:cn(c).toLowerCase()})`:''}${i.obs?`, ${i.obs}`:''}`}).join('\n')+'\n':''}).join(''):''};
+const compras=()=>corta('O que falta comprar',i=>!i.pedir),presentes=()=>corta('Estou montando a casa nova! Se quiser me dar um presente, estas são as ideias:',i=>i.pedir);
+const VC='Não falta comprar nada.',VP='Marque pelo menos um item.';
+async function copia(t,vazio,ok='Copiado. Agora é só colar na conversa.'){
+  if(!t)return toast(vazio);
+  try{await navigator.clipboard.writeText(t);toast(ok)}catch{$('ctx').value=t;$('cp').showModal();$('ctx').select()}
 }
-$('cpf').onclick=()=>copia('O que falta comprar');$('cpp').onclick=()=>copia('Lista de presentes da casa nova');$('cx').onclick=()=>$('cp').close();
+// lista comprida demais para caber no link: copia e a pessoa cola
+function zap(t,vazio){if(!t)return toast(vazio);const u='https://wa.me/?text='+encodeURIComponent(t.toWellFormed?.()??t);if(u.length>6000)return copia(t,vazio,'Lista comprida: copiei para você colar no WhatsApp.');window.open(u,'_blank','noopener,noreferrer')}
+$('cpf').onclick=()=>copia(compras(),VC);$('zpf').onclick=()=>zap(compras(),VC);$('cx').onclick=()=>$('cp').close();
+function prr(a){const l=a.filter(i=>!i.ok&&!i.quem),n=l.filter(i=>i.pedir).length;$('prt').textContent=n?`Lista de presentes (${n})`:'Lista de presentes';
+  set($('prl'),Object.keys(R).map(r=>{const v=l.filter(i=>i.room===r);return v.length?`<h3>${R[r]}</h3>`+v.map(i=>`<label for="g-${esc(i.id)}"><input type="checkbox" id="g-${esc(i.id)}" data-id="${esc(i.id)}" ${i.pedir?'checked':''}>${esc(i.nome)}</label>`).join(''):''}).join('')||'<p style="margin-top:14px">Você já tem tudo da lista.</p>')}
+$('cpp').onclick=()=>{prr(all());$('pr').showModal()};$('prx').onclick=()=>$('pr').close();
+$('prl').onchange=e=>{const id=e.target.dataset.id;if(id)si(id,{pedir:e.target.checked||undefined})};
+$('cpg').onclick=()=>copia(presentes(),VP);$('zpp').onclick=()=>zap(presentes(),VP);
+// limpa o que vem do aparelho, de um link ou de um arquivo: só passa o que o app conhece
+const MAX=1000;
+function limpa(s){
+  const tx=(v,n)=>typeof v==='string'||typeof v==='number'?String(v).replace(/[\u0000-\u001f\u007f\u2028\u2029\u202a-\u202e\u2066-\u2069]+/g,' ').slice(0,n):'',tm=v=>Number.isFinite(v)?Math.min(Math.max(0,v),Date.now()):0,k=ob(s?.cfg)?s.cfg:{},c=structuredClone(DEF);
+  for(const g of G)if(Number.isInteger(k[g[0]]))c[g[0]]=Math.min(g[3],Math.max(g[2],k[g[0]]));
+  if(['casal','queen','king'].includes(k.cama))c.cama=k.cama;
+  if(typeof k.data==='string'&&/^\d{4}-\d\d-\d\d$/.test(k.data)&&!isNaN(Date.parse(k.data)))c.data=k.data;
+  c.orc=tx(k.orc,20);c.orcs={};c.med={};c.t=tm(k.t);
+  for(const r in R){const p=k.cores?.[r];if(Array.isArray(p)&&p.length===2)c.cores[r]=p.map(hex);const o=tx(k.orcs?.[r],20);if(o)c.orcs[r]=o}
+  if(JSON.stringify(c.cores)===VELHAS)c.cores=structuredClone(DEF.cores);
+  for(const m of MD){const v=k.med?.[m[0]];if(Array.isArray(v))c.med[m[0]]=[0,1,2].map(i=>tx(v[i],6))}
+  const n={};
+  for(const[id,v]of Object.entries(ob(s?.its)?s.its:{})){
+    if(Object.keys(n).length>=MAX)break;
+    if(!ob(v)||!/^[a-z0-9-]{1,40}$/i.test(id))continue;const o={};
+    for(const[f,z]of[['nome',80],['obs',160],['quem',60],['preco',20]]){const x=tx(v[f],z);if(x||f==='obs'&&v.obs==='')o[f]=x}
+    for(const f of['q','tem'])if(Number.isFinite(+v[f])&&+v[f]>0)o[f]=Math.min(999,Math.round(+v[f]));
+    for(const f of['ok','del','pedir','novo'])if(v[f]===true)o[f]=true;
+    if(P[v.pri])o.pri=+v.pri;if(typeof v.room==='string'&&Object.hasOwn(R,v.room))o.room=v.room;
+    if(['','a','b'].includes(v.cor)||/^#[0-9a-f]{6}$/i.test(v.cor))o.cor=v.cor;
+    if(L.some(l=>l[0]===id))delete o.novo;else if(!o.novo||!o.nome||!/^[a-z]/i.test(id))continue;if(tm(v.t))o.t=tm(v.t);n[id]=o}
+  return{cfg:c,its:n};
+}
+// link e arquivo com a lista. No link, os dados ficam depois do #, que o navegador não envia ao servidor
+const B64={de:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),para:u=>{let s='';for(const b of u)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}};
+async function le(fluxo,max){const l=fluxo.getReader(),p=[];let n=0;for(;;){const{done,value}=await l.read();if(done)break;n+=value.length;if(n>max){l.cancel().catch(()=>{});throw Error('grande')}p.push(value)}const u=new Uint8Array(n);let i=0;for(const b of p){u.set(b,i);i+=b.length}return u}
+const pacote=()=>JSON.stringify({app:'enxoval',v:1,cfg,its});
+async function link(){try{const u=location.href.split('#')[0]+'#l='+B64.para(await le(new Blob([pacote()]).stream().pipeThrough(new CompressionStream('deflate-raw')),1e6));return u.length<6e4?u:''}catch{return''}}
+const VL='Não consegui criar o link. Use Baixar cópia.';
+async function abreLink(){if(!location.hash.startsWith('#l='))return false;const m=location.hash.match(/^#l=([\w-]*)/);history.replaceState(null,'',location.pathname+location.search);
+  try{if(!m[1]||m[1].length>6e4)throw 0;return chegou(JSON.parse(new TextDecoder().decode(await le(new Blob([B64.de(m[1])]).stream().pipeThrough(new DecompressionStream('deflate-raw')),1e6))))}catch{toast('Não consegui abrir a lista deste link. Peça para enviar de novo ou para mandar a cópia em arquivo.');return false}}
+let rec=null;
+const como=(c,i,f)=>{const a=cfg,b=its;cfg=c;its=i;try{return f()}finally{cfg=a;its=b}};
+// em cada item vale a mudança mais recente; na casa também, e o que faltar vem da outra lista
+function junta(){
+  const i={...its};for(const id in rec.its)if(!i[id]||(rec.its[id].t||0)>(i[id].t||0))i[id]=rec.its[id];
+  const dela=(rec.cfg.t||0)>(cfg.t||0),[v,m]=dela?[cfg,rec.cfg]:[rec.cfg,cfg],med={...v.med};for(const k in m.med)med[k]=[0,1,2].map(i=>m.med[k][i]||med[k]?.[i]||'');
+  return{dela,its:i,cfg:{...m,med,orc:m.orc||v.orc,data:m.data||v.data,orcs:{...v.orcs,...Object.fromEntries(Object.entries(m.orcs||{}).filter(e=>e[1]))}}};
+}
+function chegou(s){
+  if(!ob(s)||s.app!=='enxoval'||!ob(s.its)){toast('Este arquivo não é uma lista deste app.');return false}
+  rec=limpa(s);const vazio=!Object.keys(its).length&&!cfg.t,nova=como(rec.cfg,rec.its,all),j=junta(),foto=l=>new Map(l.map(i=>[i.id,JSON.stringify([i.nome,i.q,i.tem,i.preco,i.quem,i.pedir,i.obs,i.cor,i.room,i.pri])])),x=foto(all()),y=foto(como(j.cfg,j.its,all)),
+    sai=[...x.keys()].filter(k=>!y.has(k)).length,muda=[...y].filter(([k,v])=>x.get(k)!==v).length,un=n=>n===1?'1 item':n+' itens',pr=nova.filter(i=>i.ok).length;
+  $('jtx').textContent=`Ela tem ${nova.length} itens, com ${pr} ${pr===1?'pronto':'prontos'}.`+(vazio?'':` Se juntar: ${un(muda)} da sua lista ${muda===1?'muda ou entra':'mudam ou entram'} e ${un(sai)} ${sai===1?'sai':'saem'}. Moradores, camas e cores ${j.dela?'passam a ser os da lista que chegou':'continuam os seus'}.`);
+  $('jta').textContent='Só aceite lista de quem você conhece.'+(nova.some(i=>/https?:|www\.|\.com/i.test(i.nome+' '+i.obs))?' Esta traz links em nomes ou anotações: confira antes de abrir ou repassar.':'')+(vazio?'':' Trocar substitui a sua lista inteira.');
+  $('jj').hidden=$('jb').hidden=vazio;$('jr').textContent=vazio?'Abrir esta lista':'Trocar pela que chegou';$('jr').className=vazio?'big':'line';
+  if(!$('jt').open)$('jt').showModal();return true;
+}
+function poe(c,i,t){const oc=cfg,oi=its,on=novo,vazio=!Object.keys(its).length&&!cfg.t;cfg=c;its=i;novo=false;if($('wz').open)$('wz').close();$('jt').close();render();put('tudo');
+  toast(t,['Desfazer',()=>{cfg=oc;its=oi;novo=on;render();if(vazio&&on){try{localStorage.removeItem('enxoval')}catch{}wopen()}else put('tudo')}])}
+$('jj').onclick=()=>{const j=junta();if(Object.keys(j.its).length>MAX)return toast('As duas listas juntas passam do limite de itens.');poe(j.cfg,j.its,'Listas juntas.')};
+$('jr').onclick=()=>poe(rec.cfg,rec.its,'Lista aberta.');
+$('jn').onclick=()=>$('jt').close();$('jb').onclick=()=>$('tb').click();$('jt').onclose=()=>{if($('jt').open)return;rec=null;if(novo&&!Object.keys(its).length&&!cfg.t&&!$('wz').open)wopen()};
+$('tz').onclick=async()=>{const u=await link();zap(u&&'Esta é a minha lista do enxoval. Abra para ver e juntar com a sua:\n'+u,VL)};
+$('tl').onclick=async()=>copia(await link(),VL);
+$('tb').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([pacote()],{type:'application/json'}));a.href=u;a.download='enxoval-casa-nova.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4);toast('Cópia baixada.')};
+$('ta').onclick=()=>$('tf').click();
+$('tf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>1e6)throw 0;chegou(JSON.parse(await f.text()))}catch{toast('Não consegui abrir este arquivo.')}};
+addEventListener('hashchange',()=>{if(ready&&mode==='local')abreLink()});
 // carregar
 const lock=v=>{for(const e of document.querySelectorAll('[data-lock]'))e.inert=v};
 function start(d){
-  if(R[d?.cr]){({cr,alvo,fil}=d);if(['lista','cores','casa','gastos'].includes(d.view))view=d.view;if(!F.some(f=>f[0]===fil))fil='falta';ab=d.ab||ab;$('busca').value=d.busca||''}
+  if(R[d?.cr]){({cr,alvo,fil}=d);if(['lista','comprar','cores','casa','gastos'].includes(d.view))view=d.view;if(!F.some(f=>f[0]===fil))fil='falta';ab=d.ab||ab;$('busca').value=d.busca||''}
   lock(true);render();
-  const go=()=>{if(ready)return;ready=true;lock(false);render();if(d?.ed)abre(d.eid,d.ed);else if(d?.wz)wopen(d.wz);else if(novo&&!Object.keys(its).length)wopen()};
-  const local=()=>{mode='local';novo=true;try{const s=JSON.parse(localStorage.getItem('enxoval')||'null');if(s){novo=false;cfg={...DEF,...s.cfg};its=s.its||{}}}catch{}$('modo').textContent='Salvo só neste aparelho.';go()};
+  const go=()=>{if(ready)return;ready=true;lock(false);render();if(d?.ed)abre(d.eid,d.ed);else if(d?.wz)wopen(d.wz);else{const w=()=>{if(novo&&!Object.keys(its).length)wopen()};mode==='local'&&location.hash.startsWith('#l=')?abreLink().then(x=>x||w()):w()}};
+  const local=()=>{mode='local';novo=true;$('apaga').hidden=$('troca').hidden=false;try{const s=JSON.parse(localStorage.getItem('enxoval')||'null');if(ob(s)){novo=false;({cfg,its}=limpa(s))}}catch{}$('modo').textContent='Sua lista fica salva só neste navegador, a não ser que você envie por link ou baixe uma cópia. Ela não é enviada para nós. Quem usar este aparelho também consegue ver. Limpar os dados do navegador apaga tudo. Ao tocar em um link de loja ou do WhatsApp, o nome do item ou a lista vai para eles. O site fica hospedado no GitHub, que registra o endereço IP de quem acessa. Não usamos cookies nem estatísticas.';go()};
   if(!window.claude?.use)return local();
   const slow=setTimeout(()=>{if(!ready)$('resumo').textContent='Está demorando para abrir sua lista. Confira a internet.'},10000);
   const err=()=>{clearTimeout(slow);if(!ready)$('resumo').textContent='Não consegui abrir sua lista. Recarregue a página.'};
